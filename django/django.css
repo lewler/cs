@@ -1794,6 +1794,11 @@ div.collage_image {
   overflow-y: auto;
 }
 
+/* The input row is joined to the bottom of the shouts */
+.shoutcontainer:has(+.shoutinput) {
+  border-radius: 0;
+}
+
 #minishoutbox .shoutcontainer {height: 100px;}
 #minishoutbox .size1 {height: 6.5em;}
 #minishoutbox .size2 {height: 19em;}
@@ -1819,18 +1824,18 @@ div.collage_image {
 div.shoutinput {
   display: flex;
   background: none;
-  margin: var(--sp--tiny) 0 0;
+  margin: 0;
   box-shadow: none;
 }
 
 .shoutinput input[type='text'] {
   flex: 1 1 auto;
   min-width: 0;
-  border-radius: var(--br--small--left);
+  border-radius: 0 0 0 var(--br);
 }
 
 #shoutbutton {
-  border-radius: var(--br--small--right);
+  border-radius: 0 0 var(--br) 0;
 }
 
 .news_post .pad {
