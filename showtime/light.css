@@ -2,7 +2,7 @@
 
   Showtime (light)
 
-  True white with hot pink, gold and cyan.
+  True white with hot pink, orange and cyan.
 
   Built on the Django theme for ptp by jimpalompa (github.com/jimpalompa/ptp):
   the type scale, spacing and component looks are the original's. The colours
@@ -34,7 +34,4 @@
 
   /* Color second accent */
   --c--ac--2:          #007a94;
-
-  /* Accent mark above panel headings: pink to gold */
-  --c--head--rule: linear-gradient(90deg, #c2136e, #d48a00);
 }

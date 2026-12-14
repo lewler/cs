@@ -75,9 +75,6 @@
   --c--menu--active--tx:    var(--c--ac--tx);
   --c--menu--active--line:  var(--c--ac--fg);
 
-  /* Accent mark above panel headings: none, or a gradient */
-  --c--head--rule: none;
-
   /* Color transparent foreground */
   --c--tr--fg--less: rgba(255, 255, 255, .8);
   --c--tr--fg:       rgba(255, 255, 255, .6);
@@ -1281,10 +1278,6 @@ table.border {
 }
 
 .box>.head {
-  background-image: var(--c--head--rule);
-  background-repeat: no-repeat;
-  background-position: var(--sp--huge) 0;
-  background-size: 36px 3px;
   color: var(--c--fg--primary);
   font-size: var(--fs--medium);
   font-weight: var(--fw--bold);
@@ -1660,15 +1653,14 @@ a.torrent_name,
   overflow: hidden;
 }
 
-/* An image panel has the same narrow padding on every side, and no accent
-   mark. Its heading is as tall as the header row of the table it usually
-   sits beside, so the two line up. */
+/* An image panel has the same narrow padding on every side. Its heading is
+   as tall as the header row of the table it usually sits beside, so the two
+   line up. */
 div.box_image {
   padding: 0 var(--sp--small) var(--sp--small);
 }
 
 div.box_image>.head {
-  background-image: none;
   padding: var(--sp--small) 0;
 }
 
@@ -2315,7 +2307,7 @@ div.rule_long {
   #user .sidebar {order: 1;}
   .torrent_table, .forum_index, .request_table, .collage_table, table.border {display: block; overflow-x: auto;}
   .box.pad, .box>.pad, .box>.body, .box>ul, .box>ol {padding: var(--sp--medium);}
-  .box>.head {padding: var(--sp--medium) var(--sp--medium) 0; background-position: var(--sp--medium) 0;}
+  .box>.head {padding: var(--sp--medium) var(--sp--medium) 0;}
   .box>.head:last-child {padding-bottom: var(--sp--medium);}
   .box>.head:has(+.hidden) {padding-bottom: var(--sp--medium);}
   .box_image img, #covers img {max-width: 320px; margin: 0 auto;}

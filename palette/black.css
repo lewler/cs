@@ -41,9 +41,6 @@
   --c--menu--active--tx:    var(--c--ac--on);
   --c--menu--active--line:  transparent;
 
-  /* Accent mark above panel headings */
-  --c--head--rule: linear-gradient(var(--c--ac--fg), var(--c--ac--fg));
-
   /* Links in posts take the accent, the freeleech label the second accent */
   --c--tx--link:        var(--c--ac--tx);
   --c--tx--link--hover: var(--c--fg--primary);
