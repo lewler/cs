@@ -1,0 +1,51 @@
+/* -----------------------------------------------------------------------------
+
+  Black palette
+
+  The greys of the dark schemes: a true black page with lifted panels.
+  Not a theme by itself. Loaded after django.css by django-adapted/dark.css and
+  showtime/dark.css, which add the accent colours.
+
+----------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: dark;
+
+  /* Color foreground */
+  --c--fg--initial:    #fff;
+  --c--fg--input:      #fafafa;
+  --c--fg--primary:    #f2f2f2;
+  --c--fg--secondary:  #a8a8a8;
+  --c--fg--tertiary:   #8f8f8f;
+  --c--fg--quaternary: #767676;
+  --c--fg--quinary:    #5e5e5e;
+
+  /* Color background */
+  --c--bg--initial:    #000;
+  --c--bg--input:      #1a1a1a;
+  --c--bg--primary:    #000;
+  --c--bg--secondary:  #101010;
+  --c--bg--tertiary:   #1f1f1f;
+  --c--bg--quaternary: #2e2e2e;
+  --c--bg--quinary:    #3d3d3d;
+
+  /* Striped rows and wells are lifted: there is nothing darker than black */
+  --c--tr--bg--more: rgba(255, 255, 255, .04);
+
+  /* Color accent as text */
+  --c--ac--tx: var(--c--ac--fg);
+
+  /* Filled active menu item */
+  --c--menu--active:        var(--c--ac--fill);
+  --c--menu--active--hover: var(--c--ac--fill--hover);
+  --c--menu--active--tx:    var(--c--ac--on);
+  --c--menu--active--line:  transparent;
+
+  /* Accent mark above panel headings */
+  --c--head--rule: linear-gradient(var(--c--ac--fg), var(--c--ac--fg));
+
+  /* Links in posts take the accent, the freeleech label the second accent */
+  --c--tx--link:        var(--c--ac--tx);
+  --c--tx--link--hover: var(--c--fg--primary);
+  --c--tx--free:        var(--c--ac--2);
+}

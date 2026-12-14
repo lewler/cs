@@ -1,0 +1,40 @@
+/* -----------------------------------------------------------------------------
+
+  Django Adapted (light)
+
+  True white with amber and red.
+
+  Built on the Django theme for ptp by jimpalompa (github.com/jimpalompa/ptp):
+  the type scale, spacing and component looks are the original's. The colours
+  are new.
+
+----------------------------------------------------------------------------- */
+
+@import url(../django/django.css);
+@import url(../palette/white.css);
+
+:root {
+  /* Color accent foreground */
+  --c--ac--fg--tint:   #d9944a;
+  --c--ac--fg:         #b35c00;
+  --c--ac--fg--shade:  #9a4f00;
+
+  /* Color accent background, and the text on it.
+     Hover and focus darken, so the white text stays readable. */
+  --c--ac--bg--tint:   #a35400;
+  --c--ac--bg:         #b35c00;
+  --c--ac--bg--shade:  #8f4a00;
+  --c--ac--on:         #fff;
+
+  /* Color second accent */
+  --c--ac--2:          #d11a1a;
+
+  /* Red status text and the worst ratio: a clear red, where the original
+     has a brownish one */
+  --c--tx--red:        #c81e1e;
+  --c--ratio--1:       #c81e1e;
+
+  /* The freeleech label stays amber: the second accent is the red of a
+     reported torrent */
+  --c--tx--free:       var(--c--ac--tx);
+}

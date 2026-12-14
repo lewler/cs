@@ -1,0 +1,94 @@
+/* -----------------------------------------------------------------------------
+
+  White palette
+
+  The greys of the light schemes: the black palette turned inside out.
+  Not a theme by itself. Loaded after django.css by django-adapted/light.css and
+  showtime/light.css, which add the accent colours.
+
+----------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Color foreground */
+  --c--fg--initial:    #000;
+  --c--fg--input:      #111;
+  --c--fg--primary:    #0d0d0d;
+  --c--fg--secondary:  #4d4d4d;
+  --c--fg--tertiary:   #666;
+  --c--fg--quaternary: #767676;
+  --c--fg--quinary:    #8f8f8f;
+
+  /* Color background */
+  --c--bg--initial:    #fff;
+  --c--bg--input:      #ebebeb;
+  --c--bg--primary:    #fff;
+  --c--bg--secondary:  #f4f4f4;
+  --c--bg--tertiary:   #e2e2e2;
+  --c--bg--quaternary: #d0d0d0;
+  --c--bg--quinary:    #bdbdbd;
+
+  /* Color transparent foreground */
+  --c--tr--fg--less: rgba(0, 0, 0, .8);
+  --c--tr--fg:       rgba(0, 0, 0, .6);
+  --c--tr--fg--more: rgba(0, 0, 0, .4);
+  --c--tr--fg--most: rgba(0, 0, 0, .1);
+
+  /* Color transparent background */
+  --c--tr--bg--less: rgba(255, 255, 255, .8);
+  --c--tr--bg:       rgba(255, 255, 255, .6);
+
+  /* Striped rows and wells are sunk: there is nothing lighter than white */
+  --c--tr--bg--more: rgba(0, 0, 0, .035);
+
+  /* Color accent as text */
+  --c--ac--tx: var(--c--ac--fg--shade);
+
+  /* Color text on tinted surfaces: the shades read on light, the tints do not */
+  --c--tx--red:    var(--c--red-shade);
+  --c--tx--orange: var(--c--orange-shade);
+  --c--tx--yellow: var(--c--yellow-shade);
+  --c--tx--green:  var(--c--green-shade);
+  --c--tx--cyan:   var(--c--cyan-shade);
+  --c--tx--teal:   var(--c--teal-shade);
+  --c--tx--blue:   var(--c--blue-shade);
+  --c--tx--purple: var(--c--purple-shade);
+  --c--tx--pink:   var(--c--pink-shade);
+  --c--tx--gray:   var(--c--gray-shade);
+
+  /* Color ratio, worst to best */
+  --c--ratio--1: var(--c--red-shade);
+  --c--ratio--2: var(--c--orange-shade);
+  --c--ratio--3: var(--c--yellow-shade);
+  --c--ratio--4: var(--c--green-shade);
+
+  /* Box-shadow */
+  --bs--small: rgba(0, 0, 0, .12) 0 1px 3px;
+  --bs--medium: rgba(0, 0, 0, .12) 0 1px 6px;
+  --bs--large: rgba(0, 0, 0, .12) 0 4px 12px;
+
+  /* Filled active menu item */
+  --c--menu--active:        var(--c--ac--fill);
+  --c--menu--active--hover: var(--c--ac--fill--hover);
+  --c--menu--active--tx:    var(--c--ac--on);
+  --c--menu--active--line:  transparent;
+
+  /* Accent mark above panel headings */
+  --c--head--rule: linear-gradient(var(--c--ac--fg), var(--c--ac--fg));
+
+  /* Links in posts take the accent, the freeleech label the second accent */
+  --c--tx--link:        var(--c--ac--tx);
+  --c--tx--link--hover: var(--c--fg--primary);
+  --c--tx--free:        var(--c--ac--2);
+}
+
+/* Posts and wiki articles carry colours written for a dark page (yellow, lime,
+   cyan). Halving their brightness keeps the hue and makes them readable here. */
+#content span[style*='color:'] {
+  filter: brightness(.5);
+}
+
+#content span[style*='color:'] span[style*='color:'] {
+  filter: none;
+}

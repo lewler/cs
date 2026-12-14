@@ -1,0 +1,10 @@
+/* -----------------------------------------------------------------------------
+
+  Django Adapted (auto)
+
+  Follows the system setting: dark when dark, light when light.
+
+----------------------------------------------------------------------------- */
+
+@import url(dark.css) (prefers-color-scheme: dark);
+@import url(light.css) (prefers-color-scheme: light);

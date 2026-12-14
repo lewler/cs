@@ -1,0 +1,37 @@
+/* -----------------------------------------------------------------------------
+
+  Django Adapted (dark)
+
+  True black with amber and red.
+
+  Built on the Django theme for ptp by jimpalompa (github.com/jimpalompa/ptp):
+  the type scale, spacing and component looks are the original's. The colours
+  are new.
+
+----------------------------------------------------------------------------- */
+
+@import url(../django/django.css);
+@import url(../palette/black.css);
+
+:root {
+  /* Color accent foreground */
+  --c--ac--fg--tint:   #ffcf8f;
+  --c--ac--fg:         #ffb454;
+  --c--ac--fg--shade:  #d9933a;
+
+  /* Color accent background, and the text on it */
+  --c--ac--bg--tint:   #ffc77d;
+  --c--ac--bg:         #ffb454;
+  --c--ac--bg--shade:  #e69a3a;
+  --c--ac--on:         #000;
+
+  /* Color second accent */
+  --c--ac--2:          #ff4545;
+
+  /* Red status text: a clear red, where the original has a pale pink */
+  --c--tx--red:        #ff5c5c;
+
+  /* The freeleech label stays amber: the second accent is the red of a
+     reported torrent */
+  --c--tx--free:       var(--c--ac--tx);
+}

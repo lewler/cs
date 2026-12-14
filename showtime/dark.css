@@ -1,0 +1,39 @@
+/* -----------------------------------------------------------------------------
+
+  Showtime (dark)
+
+  True black with hot pink, gold and cyan.
+
+  Built on the Django theme for ptp by jimpalompa (github.com/jimpalompa/ptp):
+  the type scale, spacing and component looks are the original's. The colours
+  are new.
+
+----------------------------------------------------------------------------- */
+
+@import url(../django/django.css);
+@import url(../palette/black.css);
+
+:root {
+  /* Color accent foreground */
+  --c--ac--fg--tint:   #ff8cc6;
+  --c--ac--fg:         #ff5cad;
+  --c--ac--fg--shade:  #d9438f;
+
+  /* Color accent background, and the text on it */
+  --c--ac--bg--tint:   #ff66b0;
+  --c--ac--bg:         #ff3d9a;
+  --c--ac--bg--shade:  #e02a84;
+  --c--ac--on:         #000;
+
+  /* Color accent fill: pink to orange. border-box runs the gradient under
+     the transparent border of a button. */
+  --c--ac--fill:        linear-gradient(90deg, #ff3d9a, #ff8a3d) border-box;
+  --c--ac--fill--hover: linear-gradient(90deg, #ff66b0, #ffa366) border-box;
+  --c--ac--fill--focus: linear-gradient(90deg, #e02a84, #e6722a) border-box;
+
+  /* Color second accent */
+  --c--ac--2:          #3de0ff;
+
+  /* Accent mark above panel headings: pink to gold */
+  --c--head--rule: linear-gradient(90deg, #ff3d9a, #ffd23f);
+}

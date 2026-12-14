@@ -58,6 +58,26 @@
   --c--ac--bg:         #6a5c50; /* shade 50% */
   --c--ac--bg--shade:  #554940; /* shade 60% */
 
+  /* Color accent fill: the background of buttons and other filled controls,
+     and the text on it. A fill may be a gradient; the accents above may not,
+     as they are also used for borders, outlines and selections. */
+  --c--ac--fill:        var(--c--ac--bg);
+  --c--ac--fill--hover: var(--c--ac--bg--tint);
+  --c--ac--fill--focus: var(--c--ac--bg--shade);
+  --c--ac--on:          var(--c--white);
+
+  /* Color second accent */
+  --c--ac--2:           var(--c--blue);
+
+  /* Color of the active main menu item */
+  --c--menu--active:        transparent;
+  --c--menu--active--hover: var(--c--bg--quaternary);
+  --c--menu--active--tx:    var(--c--ac--tx);
+  --c--menu--active--line:  var(--c--ac--fg);
+
+  /* Accent mark above panel headings: none, or a gradient */
+  --c--head--rule: none;
+
   /* Color transparent foreground */
   --c--tr--fg--less: rgba(255, 255, 255, .8);
   --c--tr--fg:       rgba(255, 255, 255, .6);
@@ -114,6 +134,11 @@
   --c--tx--purple: var(--c--purple-tint);
   --c--tx--pink:   var(--c--pink-tint);
   --c--tx--gray:   var(--c--gray-tint);
+
+  /* Color links in posts and descriptions, and the freeleech label */
+  --c--tx--link:        var(--c--tx--teal);
+  --c--tx--link--hover: var(--c--ac--tx);
+  --c--tx--free:        var(--c--tx--yellow);
 
   /* Color ratio, worst to best */
   --c--ratio--1: var(--c--red);
@@ -420,8 +445,8 @@ input:focus, select:focus, textarea:focus {
 }
 
 button, input[type='button'], input[type='submit'] {
-  background: var(--c--ac--bg);
-  color: var(--c--white);
+  background: var(--c--ac--fill);
+  color: var(--c--ac--on);
   font-weight: var(--fw--bold);
   text-transform: uppercase;
   padding: 6px 12px;
@@ -438,11 +463,11 @@ button, input[type='button'], input[type='submit'] {
 }
 
 button:hover, input[type='button']:hover, input[type='submit']:hover {
-  background: var(--c--ac--bg--tint);
+  background: var(--c--ac--fill--hover);
 }
 
 button:focus, input[type='button']:focus, input[type='submit']:focus {
-  background: var(--c--ac--bg--shade);
+  background: var(--c--ac--fill--focus);
   border-color: transparent;
   box-shadow: var(--bs--small);
 }
@@ -524,7 +549,7 @@ blockquote::before {
 
 ::selection {
   background: var(--c--ac--bg);
-  color: var(--c--white);
+  color: var(--c--ac--on);
 }
 
 /* -----------------------------------------------------------------------------
@@ -674,7 +699,7 @@ h2 .group_cat {
 
 .forum_index td.unread_sticky::before,
 .forum_index td.unread_locked_sticky::before {
-  color: var(--c--blue);
+  color: var(--c--ac--2);
   content: '\f10d'; /* push_pin */
 }
 
@@ -814,7 +839,7 @@ span.brackets {
 }
 
 .tl_reported {color: var(--c--tx--red);}
-.tl_free     {color: var(--c--tx--yellow);}
+.tl_free     {color: var(--c--tx--free);}
 .tl_seeding  {color: var(--c--tx--green);}
 .tl_snatched {color: var(--c--tx--teal);}
 .tl_leeching {color: var(--c--tx--orange);}
@@ -847,8 +872,8 @@ strong.important_text, a.beta {
 }
 
 div.notice, .alertbar {
-  background: var(--c--ac--bg);
-  color: var(--c--white);
+  background: var(--c--ac--fill);
+  color: var(--c--ac--on);
   font-weight: var(--fw--bold);
   text-align: center;
   margin-bottom: var(--sp--large);
@@ -858,11 +883,16 @@ div.notice, .alertbar {
 
 div.notice {
   background: var(--c--red-shade);
+  color: var(--c--white);
 }
 
 .alertbar a, div.notice a {
-  color: var(--c--white);
+  color: var(--c--ac--on);
   text-decoration: underline;
+}
+
+div.notice a {
+  color: var(--c--white);
 }
 
 /* -----------------------------------------------------------------------------
@@ -1135,8 +1165,13 @@ div.notice {
 }
 
 #menu>ul>li.active>a {
-  color: var(--c--ac--tx);
-  box-shadow: inset 0 -3px 0 var(--c--ac--fg);
+  background: var(--c--menu--active);
+  color: var(--c--menu--active--tx);
+  box-shadow: inset 0 -3px 0 var(--c--menu--active--line);
+}
+
+#menu>ul>li.active>a:hover {
+  background: var(--c--menu--active--hover);
 }
 
 #menu>ul>li:first-child>a {
@@ -1246,6 +1281,10 @@ table.border {
 }
 
 .box>.head {
+  background-image: var(--c--head--rule);
+  background-repeat: no-repeat;
+  background-position: var(--sp--huge) 0;
+  background-size: 36px 3px;
   color: var(--c--fg--primary);
   font-size: var(--fs--medium);
   font-weight: var(--fw--bold);
@@ -1342,8 +1381,8 @@ table.border {
 }
 
 .linkbox a:hover {
-  background: var(--c--ac--bg);
-  color: var(--c--white);
+  background: var(--c--ac--fill);
+  color: var(--c--ac--on);
 }
 
 .linkbox a::before,
@@ -1905,7 +1944,7 @@ td.body a,
 #artist_information .body a,
 .box_request_desc a,
 .profileinfo a {
-  color: var(--c--tx--teal);
+  color: var(--c--tx--link);
 }
 
 td.body a:hover,
@@ -1915,7 +1954,7 @@ td.body a:hover,
 #artist_information .body a:hover,
 .box_request_desc a:hover,
 .profileinfo a:hover {
-  color: var(--c--ac--tx);
+  color: var(--c--tx--link--hover);
 }
 
 .quoteheader {
@@ -2247,7 +2286,7 @@ div.rule_long {
   .main_column, .sidebar {float: none; width: 100%; padding-left: 0;}
   .torrent_table, .forum_index, .request_table, .collage_table, table.border {display: block; overflow-x: auto;}
   .box.pad, .box>.pad, .box>.body, .box>ul, .box>ol {padding: var(--sp--medium);}
-  .box>.head {padding: var(--sp--medium) var(--sp--medium) 0;}
+  .box>.head {padding: var(--sp--medium) var(--sp--medium) 0; background-position: var(--sp--medium) 0;}
   .box>.head:last-child, .box_image>.head {padding-bottom: var(--sp--medium);}
   .box>.head:has(+.hidden) {padding-bottom: var(--sp--medium);}
   .box_image img, #covers img {max-width: 320px; margin: 0 auto;}
