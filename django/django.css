@@ -361,6 +361,42 @@ img {
   max-width: 100%;
 }
 
+/* The base stylesheet caps content images in pixels, which is wider than a
+   narrow screen. Keep each cap, but never exceed the container. */
+html .scale_image {max-width: min(500px, 100%);}
+
+html #collage #reply_box img,
+html #forums #reply_box img {max-width: min(650px, 100%);}
+
+html #artistcomments #reply_box img,
+html #request_comments #reply_box img,
+html #torrent_comments #reply_box img {max-width: min(400px, 100%);}
+
+html #artistcomments img,
+html #request_comments img,
+html #torrent_comments img {max-width: min(417px, 100%);}
+
+html .blog_post img {max-width: min(825px, 100%);}
+
+html .torrent_description blockquote img.scale_image {max-width: 100%;}
+
+html #artist_information img,
+html .box_request_desc img,
+html .news_post img,
+html .torrent_description img,
+html .wiki_article img {max-width: min(570px, 100%);}
+
+html #inbox #preview img,
+html #staffpm #reply_box img,
+html #wiki .create_form img,
+html #wiki .edit_form img {max-width: min(805px, 100%);}
+
+html #inbox .body img {max-width: min(830px, 100%);}
+
+html #userform img {max-width: min(490px, 100%);}
+
+html #reportsv2 .manage_form img {max-width: min(616px, 100%);}
+
 input, textarea, select, option, button, input[type='button'], input[type='submit'] {
   background: var(--c--bg--input);
   color: var(--c--fg--input);
