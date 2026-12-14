@@ -1772,8 +1772,11 @@ div.collage_image {
   Page / Home
 ----------------------------------------------------------------------------- */
 
+/* The shoutbox is one panel: a heading bar, the shouts, and an input bar */
 #minishoutbox {
   margin-bottom: var(--sp--large);
+  border-radius: var(--br);
+  box-shadow: var(--bs--large);
 }
 
 #minishoutbox>.head {
@@ -1794,9 +1797,13 @@ div.collage_image {
   overflow-y: auto;
 }
 
-/* The input row is joined to the bottom of the shouts */
+/* The input bar is joined to the bottom of the shouts */
 .shoutcontainer:has(+.shoutinput) {
   border-radius: 0;
+}
+
+#minishoutbox .shoutcontainer {
+  box-shadow: none;
 }
 
 #minishoutbox .shoutcontainer {height: 100px;}
@@ -1821,21 +1828,27 @@ div.collage_image {
   width: 150px;
 }
 
+/* A bar like the heading, with the field and the button set into it */
 div.shoutinput {
   display: flex;
-  background: none;
+  gap: var(--sp--tiny);
+  background: var(--c--bg--tertiary);
   margin: 0;
+  padding: var(--sp--tiny);
+  border-radius: var(--br--bottom);
   box-shadow: none;
 }
 
 .shoutinput input[type='text'] {
   flex: 1 1 auto;
+  background: var(--c--bg--initial);
   min-width: 0;
-  border-radius: 0 0 0 var(--br);
+  padding: 4px 8px;
 }
 
 #shoutbutton {
-  border-radius: 0 0 var(--br) 0;
+  padding: 4px 12px;
+  box-shadow: none;
 }
 
 .news_post .pad {
