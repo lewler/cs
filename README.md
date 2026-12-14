@@ -4,8 +4,8 @@ A user stylesheet in two colour schemes, each in three variants.
 
 | Scheme | Auto | Dark | Light |
 |---|---|---|---|
-| Django Adapted: true black or white, with amber and red | `django-adapted/auto.css` | `django-adapted/dark.css` | `django-adapted/light.css` |
-| Showtime: true black or white, with hot pink, orange and cyan | `showtime/auto.css` | `showtime/dark.css` | `showtime/light.css` |
+| Django Adapted: true black or soft white, with amber and red | `django-adapted/auto.css` | `django-adapted/dark.css` | `django-adapted/light.css` |
+| Showtime: true black or soft white, with hot pink, orange and cyan | `showtime/auto.css` | `showtime/dark.css` | `showtime/light.css` |
 
 Auto follows the system setting: dark or light.
 

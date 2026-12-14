@@ -17,17 +17,17 @@
   --c--fg--primary:    #0d0d0d;
   --c--fg--secondary:  #4d4d4d;
   --c--fg--tertiary:   #666;
-  --c--fg--quaternary: #767676;
-  --c--fg--quinary:    #8f8f8f;
+  --c--fg--quaternary: #6e6e6e;
+  --c--fg--quinary:    #858585;
 
   /* Color background */
-  --c--bg--initial:    #fff;
-  --c--bg--input:      #ebebeb;
-  --c--bg--primary:    #fff;
-  --c--bg--secondary:  #f4f4f4;
-  --c--bg--tertiary:   #e2e2e2;
-  --c--bg--quaternary: #d0d0d0;
-  --c--bg--quinary:    #bdbdbd;
+  --c--bg--initial:    #fafafa;
+  --c--bg--input:      #dedede;
+  --c--bg--primary:    #f2f2f2;
+  --c--bg--secondary:  #e8e8e8;
+  --c--bg--tertiary:   #d8d8d8;
+  --c--bg--quaternary: #c6c6c6;
+  --c--bg--quinary:    #b3b3b3;
 
   /* Color transparent foreground */
   --c--tr--fg--less: rgba(0, 0, 0, .8);
@@ -39,7 +39,7 @@
   --c--tr--bg--less: rgba(255, 255, 255, .8);
   --c--tr--bg:       rgba(255, 255, 255, .6);
 
-  /* Striped rows and wells are sunk: there is nothing lighter than white */
+  /* Striped rows and wells are sunk, as the dark palette lifts them */
   --c--tr--bg--more: rgba(0, 0, 0, .035);
 
   /* Color accent as text */
