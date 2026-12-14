@@ -1652,14 +1652,21 @@ a.torrent_name,
   overflow: hidden;
 }
 
-.box_image>.head {
-  padding-bottom: var(--sp--medium);
+/* The heading of an image panel is as tall as the header row of the table
+   it usually sits beside, so the two line up */
+div.box_image>.head {
+  padding-top: var(--sp--small);
+  padding-bottom: var(--sp--small);
 }
 
+/* Artwork at its own size, centred; scaled down only when wider than the panel */
 .box_image img,
 #covers img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
   cursor: zoom-in;
 }
 
@@ -2290,7 +2297,7 @@ div.rule_long {
   .torrent_table, .forum_index, .request_table, .collage_table, table.border {display: block; overflow-x: auto;}
   .box.pad, .box>.pad, .box>.body, .box>ul, .box>ol {padding: var(--sp--medium);}
   .box>.head {padding: var(--sp--medium) var(--sp--medium) 0; background-position: var(--sp--medium) 0;}
-  .box>.head:last-child, .box_image>.head {padding-bottom: var(--sp--medium);}
+  .box>.head:last-child {padding-bottom: var(--sp--medium);}
   .box>.head:has(+.hidden) {padding-bottom: var(--sp--medium);}
   .box_image img, #covers img {max-width: 320px; margin: 0 auto;}
   .cat_list tr {display: flex; flex-wrap: wrap;}
@@ -2299,6 +2306,12 @@ div.rule_long {
   :root {--sz--avatar: 72px;}
   .forum_post td.body {padding: var(--sp--medium);}
   .forum_post .colhead_dark td {padding: var(--sp--small) var(--sp--medium);}
+}
+
+/* Torrent pages: a narrower sidebar, so the artwork takes less room */
+@media screen and (min-width: 861px) {
+  #torrents .main_column {width: 73%;}
+  #torrents .sidebar {width: 27%;}
 }
 
 @media screen and (min-width: 1536px) {
