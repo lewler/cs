@@ -35,10 +35,13 @@ different markup, and the colours of the two schemes are new.
 
 ## Logo
 
-The logo is set by one line at the top of `django/django.css`, for every scheme:
+The logo is set at the top of `django/django.css`, for every scheme:
 
 ```css
 --logo--image: url('https://example.invalid/logo.gif');
+--logo--size: 96px;
+--logo--ratio: 200 / 219;
 ```
 
-Replace the address with the address of the logo image.
+Replace the address with the address of the logo image, and the ratio with the
+image's width / height in pixels. The size is the height it is shown at.

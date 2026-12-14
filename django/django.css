@@ -18,12 +18,15 @@
   color-scheme: dark;
 
   /* Logo
-     Put the address of the logo image between the quotes of --logo--image.
+     Put the address of the logo image between the quotes of --logo--image,
+     and its width / height in pixels in --logo--ratio, so the link around it
+     is exactly as wide as the image. --logo--size is its height.
      To use a text wordmark instead: set --logo--image to none, and fill in
      --logo--text (e.g. 'Site') and --logo--icon (a Material Icons code point,
      e.g. '\ea66' for the theatre masks). */
   --logo--image: url('https://ra.thesungod.xyz/xEPwg7WY.webp');
   --logo--size: 96px;
+  --logo--ratio: 200 / 219;
   --logo--text: '';
   --logo--icon: '';
 
@@ -951,7 +954,7 @@ div.notice a {
   display: flex;
   align-items: center;
   background: var(--logo--image) left center / contain no-repeat;
-  min-width: var(--logo--size);
+  min-width: calc(var(--logo--size) * var(--logo--ratio));
   height: var(--logo--size);
   color: var(--c--fg--primary);
   font-size: 1.75rem;
