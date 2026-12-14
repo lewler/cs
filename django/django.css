@@ -393,6 +393,14 @@ button, input[type='button'], input[type='submit'] {
   cursor: pointer;
 }
 
+/* Long labels (file names) wrap instead of stretching their container */
+button, input[type='button'], input[type='submit'] {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 button:hover, input[type='button']:hover, input[type='submit']:hover {
   background: var(--c--ac--bg--tint);
 }
