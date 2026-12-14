@@ -1502,6 +1502,14 @@ div.submit {
   padding-top: var(--sp--medium);
 }
 
+/* A submit button on a row of its own lines up with the fields above it:
+   past the label column (20%) and the cell padding */
+table.layout:has(td.label) td[colspan='2']:has(>input[type='submit']) {
+  text-align: left;
+  padding-top: var(--sp--small);
+  padding-left: calc(20% + var(--sp--small));
+}
+
 /* -----------------------------------------------------------------------------
   Torrents
 ----------------------------------------------------------------------------- */
@@ -2314,6 +2322,7 @@ div.rule_long {
   .cat_list tr {display: flex; flex-wrap: wrap;}
   .cat_list td {flex: 0 0 50%;}
   td.label {white-space: normal;}
+  table.layout:has(td.label) td[colspan='2']:has(>input[type='submit']) {padding-left: var(--sp--small);}
   :root {--sz--avatar: 72px;}
   .forum_post td.body {padding: var(--sp--medium);}
   .forum_post .colhead_dark td {padding: var(--sp--small) var(--sp--medium);}
