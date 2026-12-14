@@ -2305,8 +2305,10 @@ div.rule_long {
       'menu   menu'
       'search search';
   }
-  #logo {height: 72px;}
-  :root {--logo--size: 52px;}
+  /* The logo hangs from the top edge and nearly fills its row, so it can be
+     large without making the header taller */
+  #logo {height: 72px; align-items: flex-start;}
+  :root {--logo--size: 68px;}
   #user_popup {top: 56px;}
   #userinfo {padding: 0 0 var(--sp--small);}
   #menu>ul, #searchbars {flex-wrap: wrap;}
