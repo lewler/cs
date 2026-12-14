@@ -497,6 +497,7 @@ blockquote::before,
 .cats_col div::before,
 .group_cat::before,
 .show_torrents_link::before,
+#covers::before,
 .forum_index td:first-child::before {
   font-family: var(--ff--icons);
   font-size: var(--fs--icons);
@@ -1583,6 +1584,43 @@ a.torrent_name,
   width: auto;
   margin: 0 auto;
   cursor: default;
+}
+
+/* "No artwork" placeholder
+   The site drops in a stock picture as a direct child of #covers (real covers
+   sit in their own wrappers). Swap it for a quiet themed placeholder. */
+#covers>img {
+  height: auto;
+  cursor: default;
+}
+
+#covers:has(>img) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--c--tr--bg--more);
+  color: var(--c--fg--quaternary);
+  font-size: var(--fs--tiny);
+  font-weight: var(--fw--bold);
+  letter-spacing: var(--ls--more);
+  text-transform: uppercase;
+  min-height: 180px;
+  padding: var(--sp--x-large);
+}
+
+#covers:has(>img)>img {
+  display: none;
+}
+
+#covers:has(>img)::before {
+  font-size: 3rem;
+  margin-bottom: var(--sp--tiny);
+  content: '\f116'; /* image_not_supported */
+}
+
+#covers:has(>img)::after {
+  content: 'No artwork';
 }
 
 /* Cover grid */
