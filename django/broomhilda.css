@@ -1,0 +1,100 @@
+/* ------------------------ Hey, little troublemaker ---------------------------
+
+  Broomhilda child theme for Site (light)
+
+  Adapted from the Broomhilda theme for ptp by jimpalompa
+  Original stylesheet: github.com/jimpalompa/ptp
+
+------------------------------------------------------------------------------ */
+
+@import url(django.css);
+
+/* -----------------------------------------------------------------------------
+  BROOMHILDA VARIABLES
+----------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Color foreground */
+  --c--fg--initial:    #000;
+  --c--fg--input:      #1a1a1a; /* between */
+  --c--fg--primary:    #353433;
+  --c--fg--secondary:  #5d5c5b; /* tint 20% */
+  --c--fg--tertiary:   #727170; /* tint 30% */
+  --c--fg--quaternary: #868584; /* tint 40% */
+  --c--fg--quinary:    #9a9998; /* tint 50% */
+
+  /* Color background */
+  --c--bg--initial:    #fff;
+  --c--bg--input:      #fafafa; /* between */
+  --c--bg--primary:    #f7f5f3;
+  --c--bg--secondary:  #ebe9e7; /* shade 5% */
+  --c--bg--tertiary:   #d2d0cf; /* shade 15% */
+  --c--bg--quaternary: #b9b8b6; /* shade 25% */
+  --c--bg--quinary:    #a19f9e; /* shade 35% */
+
+  /* Color accent foreground */
+  --c--ac--fg--tint:   #baafa6; /* tint 40% */
+  --c--ac--fg:         #8c796a;
+  --c--ac--fg--shade:  #62554a; /* shade 30% */
+
+  /* Color accent as text */
+  --c--ac--tx:         var(--c--ac--fg--shade);
+
+  /* Color accent background */
+  --c--ac--bg--tint:   #8c796a;
+  --c--ac--bg:         #7e6d5f; /* shade 10% */
+  --c--ac--bg--shade:  #706155; /* shade 20% */
+
+  /* Color transparent foreground */
+  --c--tr--fg--less: rgba(0, 0, 0, .8);
+  --c--tr--fg:       rgba(0, 0, 0, .6);
+  --c--tr--fg--more: rgba(0, 0, 0, .4);
+  --c--tr--fg--most: rgba(0, 0, 0, .1);
+
+  /* Color transparent background */
+  --c--tr--bg--less: rgba(255, 255, 255, .8);
+  --c--tr--bg:       rgba(255, 255, 255, .6);
+  --c--tr--bg--more: rgba(255, 255, 255, .4);
+
+  /* Color text on tinted surfaces: the shades read on light, the tints do not */
+  --c--tx--red:    var(--c--red-shade);
+  --c--tx--orange: var(--c--orange-shade);
+  --c--tx--yellow: var(--c--yellow-shade);
+  --c--tx--green:  var(--c--green-shade);
+  --c--tx--cyan:   var(--c--cyan-shade);
+  --c--tx--teal:   var(--c--teal-shade);
+  --c--tx--blue:   var(--c--blue-shade);
+  --c--tx--purple: var(--c--purple-shade);
+  --c--tx--pink:   var(--c--pink-shade);
+  --c--tx--gray:   var(--c--gray-shade);
+
+  /* Color ratio, worst to best */
+  --c--ratio--1: var(--c--red-shade);
+  --c--ratio--2: var(--c--orange-shade);
+  --c--ratio--3: var(--c--yellow-shade);
+  --c--ratio--4: var(--c--green-shade);
+
+  /* Box-shadow */
+  --bs--small: rgba(0, 0, 0, .12) 0 1px 3px;
+  --bs--medium: rgba(0, 0, 0, .12) 0 1px 6px;
+  --bs--large: rgba(0, 0, 0, .12) 0 4px 12px;
+}
+
+/* -----------------------------------------------------------------------------
+  Inline colours
+
+  Posts and wiki articles carry colours written for a dark page (yellow, lime,
+  cyan). Halving their brightness keeps the hue and makes them readable here.
+----------------------------------------------------------------------------- */
+
+#content span[style*='color:'] {
+  filter: brightness(.5);
+}
+
+#content span[style*='color:'] span[style*='color:'] {
+  filter: none;
+}
+
+/* ------ Next time we do the bags right, and then we go full regalia ------- */

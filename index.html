@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Django for Site</title>
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: oblique 0deg;
+      font-weight: 500 700;
+      font-display: swap;
+      src: url(assets/fonts/inter-variable.woff2) format('woff2');
+    }
+
+    :root {
+      color-scheme: dark;
+      --bg: #171616;
+      --panel: #232222;
+      --field: #0c0c0c;
+      --text: #aeadac;
+      --strong: #f9f7f5;
+      --accent: #d4b79f;
+      --button: #6a5c50;
+      --button-hover: #7f6e5f;
+      --shadow: rgba(0, 0, 0, .3) 0 4px 12px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg: #f7f5f3;
+        --panel: #ebe9e7;
+        --field: #fafafa;
+        --text: #5d5c5b;
+        --strong: #353433;
+        --accent: #62554a;
+        --button: #7e6d5f;
+        --button-hover: #8c796a;
+        --shadow: rgba(0, 0, 0, .12) 0 4px 12px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, 'Helvetica Neue', Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.5;
+      padding: 48px 20px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    h1, h2 {
+      color: var(--strong);
+      font-weight: 700;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    section {
+      background: var(--panel);
+      margin-top: 20px;
+      padding: 24px 28px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    section > :last-child {
+      margin-bottom: 0;
+    }
+
+    .theme {
+      margin-bottom: 18px;
+    }
+
+    .theme strong {
+      color: var(--strong);
+    }
+
+    .url {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    code {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: var(--field);
+      color: var(--strong);
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    button {
+      flex: 0 0 auto;
+      background: var(--button);
+      color: #fcfcfc;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      min-width: 76px;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--button-hover);
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Django for Site</h1>
+    <p>A user stylesheet in three variants. Copy one address into the external stylesheet field of your profile settings.</p>
+
+    <section>
+      <h2>Stylesheets</h2>
+
+      <div class="theme">
+        <strong>Wotan</strong> &ndash; follows your system: dark or light
+        <div class="url"><code data-path="django/wotan.css">django/wotan.css</code><button type="button">Copy</button></div>
+      </div>
+
+      <div class="theme">
+        <strong>Django</strong> &ndash; dark
+        <div class="url"><code data-path="django/django.css">django/django.css</code><button type="button">Copy</button></div>
+      </div>
+
+      <div class="theme">
+        <strong>Broomhilda</strong> &ndash; light
+        <div class="url"><code data-path="django/broomhilda.css">django/broomhilda.css</code><button type="button">Copy</button></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Credit</h2>
+      <p>The design is the work of <strong>jimpalompa</strong>: this is an adaptation of the Django, Broomhilda and Wotan themes, written for another site. The colours, type scale, spacing and component looks are the original's; only the selectors were rewritten to fit different markup.</p>
+      <p>Original themes: <a href="https://jimpalompa.github.io/ptp/">jimpalompa.github.io/ptp</a><br>
+      Original source: <a href="https://github.com/jimpalompa/ptp">github.com/jimpalompa/ptp</a></p>
+      <p>Fonts: <a href="https://rsms.me/inter/">Inter</a> by Rasmus Andersson (SIL Open Font License 1.1) and <a href="https://github.com/google/material-design-icons">Material Icons</a> by Google (Apache License 2.0).</p>
+    </section>
+  </main>
+
+  <script>
+    // Show each stylesheet's full address for wherever this page is hosted
+    document.querySelectorAll('.url').forEach(function (row) {
+      var code = row.querySelector('code');
+      var button = row.querySelector('button');
+      var address = new URL(code.dataset.path, location.href).href;
+      code.textContent = address;
+      button.addEventListener('click', function () {
+        navigator.clipboard.writeText(address).then(function () {
+          button.textContent = 'Copied';
+          setTimeout(function () { button.textContent = 'Copy'; }, 1500);
+        }, function () {
+          // Clipboard unavailable: select the address so it can be copied by hand
+          getSelection().selectAllChildren(code);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
