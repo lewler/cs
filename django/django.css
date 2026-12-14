@@ -23,7 +23,7 @@
      --logo--text (e.g. 'Site') and --logo--icon (a Material Icons code point,
      e.g. '\ea66' for the theatre masks). */
   --logo--image: url('https://ra.thesungod.xyz/xEPwg7WY.webp');
-  --logo--size: 72px;
+  --logo--size: 96px;
   --logo--text: '';
   --logo--icon: '';
 
@@ -944,7 +944,7 @@ div.notice a {
   grid-area: logo;
   display: flex;
   align-items: center;
-  height: 100px;
+  height: 120px;
 }
 
 #logo a {
@@ -1099,7 +1099,7 @@ div.notice a {
   box-shadow: var(--bs--large);
   overflow: hidden;
   position: absolute;
-  top: 70px;
+  top: 80px;
   right: 0;
   z-index: 100;
 }
