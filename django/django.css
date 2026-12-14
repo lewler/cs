@@ -1652,11 +1652,16 @@ a.torrent_name,
   overflow: hidden;
 }
 
-/* The heading of an image panel is as tall as the header row of the table
-   it usually sits beside, so the two line up */
+/* An image panel has the same narrow padding on every side, and no accent
+   mark. Its heading is as tall as the header row of the table it usually
+   sits beside, so the two line up. */
+div.box_image {
+  padding: 0 var(--sp--small) var(--sp--small);
+}
+
 div.box_image>.head {
-  padding-top: var(--sp--small);
-  padding-bottom: var(--sp--small);
+  background-image: none;
+  padding: var(--sp--small) 0;
 }
 
 /* Artwork at its own size, centred; scaled down only when wider than the panel */
@@ -1667,6 +1672,7 @@ div.box_image>.head {
   max-width: 100%;
   height: auto;
   margin: 0 auto;
+  border-radius: var(--br--small);
   cursor: zoom-in;
 }
 
