@@ -530,16 +530,39 @@ td.small.cats_col {
   text-align: center;
 }
 
-/* :where() keeps this default weaker than the per-category rules below */
+/* No icon unless a category rule below matches.
+   :where() keeps this default weaker than those rules. */
 :where(.cats_col) div::before,
 .group_cat::before {
   color: var(--c--ac--fg--shade);
-  content: '\ea66'; /* theater_comedy */
+  content: none;
+}
+
+/* Collapse the category column of a table in which no row has an icon.
+   The cells are squeezed to nothing instead of removed, so rows that span
+   this column with a colspan stay aligned. */
+table:not(:has(.cats_col div:not([class~='cats_']))) .cats_col {
+  font-size: 0;
+  width: 0;
+  min-width: 0;
+  max-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+table:not(:has(.cats_col div:not([class~='cats_']))) .cats_col div {
+  display: none;
+}
+
+/* Without an icon the heading needs no gap for one */
+h2 .group_cat:not([class*='cats_']),
+h2 .group_cat[class~='cats_'] {
+  display: none;
 }
 
 /* One icon per category. The class is the category name in lower case
    without spaces; names with a slash or an apostrophe are matched by their
-   first word. Anything unmatched keeps the masks above. */
+   first word. Anything unmatched shows nothing. */
 [class~='cats_musical']::before        {content: '\e405';} /* music_note */
 [class~='cats_play']::before           {content: '\ea66';} /* theater_comedy */
 [class~='cats_opera']::before          {content: '\e91f';} /* record_voice_over */
