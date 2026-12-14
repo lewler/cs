@@ -2284,6 +2284,9 @@ div.rule_long {
 
 @media screen and (max-width: 860px) {
   .main_column, .sidebar {float: none; width: 100%; padding-left: 0;}
+  /* User page: the sidebar is first in the markup; show the profile first */
+  #user div:has(>.main_column):has(>.sidebar) {display: flex; flex-direction: column;}
+  #user .sidebar {order: 1;}
   .torrent_table, .forum_index, .request_table, .collage_table, table.border {display: block; overflow-x: auto;}
   .box.pad, .box>.pad, .box>.body, .box>ul, .box>ol {padding: var(--sp--medium);}
   .box>.head {padding: var(--sp--medium) var(--sp--medium) 0; background-position: var(--sp--medium) 0;}
