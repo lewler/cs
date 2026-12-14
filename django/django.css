@@ -1246,6 +1246,7 @@ div.box {
 }
 
 .thin>h3,
+#content>h3,
 .forum_list>h3,
 #reply_box>h3,
 .sidebar>h3 {
@@ -1504,6 +1505,56 @@ table.layout:has(td.label) td[colspan='2']:has(>input[type='submit']) {
   text-align: left;
   padding-top: var(--sp--small);
   padding-left: calc(20% + var(--sp--small));
+}
+
+/* Invite form: a panel of its own, each field a row with its label beside it */
+form.send_form[name='invite'] {
+  background: var(--c--bg--secondary);
+  margin-bottom: var(--sp--large);
+  padding: var(--sp--x-large) var(--sp--huge);
+  border-radius: var(--br);
+  box-shadow: var(--bs--large);
+}
+
+form[name='invite'] .field_div {
+  display: flex;
+  align-items: center;
+  gap: var(--sp--small);
+  margin-bottom: var(--sp--tiny);
+}
+
+form[name='invite'] .field_div:last-of-type {
+  margin-bottom: 0;
+}
+
+form[name='invite'] .field_div .label {
+  flex: 0 0 150px;
+  float: none;
+  color: var(--c--fg--primary);
+  font-weight: var(--fw--bold);
+  text-align: right;
+  width: auto;
+  padding: 0;
+}
+
+form[name='invite'] .field_div .input {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  gap: var(--sp--tiny);
+  min-width: 0;
+  padding: 0;
+}
+
+form[name='invite'] .field_div input[type='email'],
+form[name='invite'] .field_div input[type='text'] {
+  max-width: 100%;
+}
+
+/* A panel that holds nothing but a table: the table fills it edge to edge */
+#content>.box.pad:has(>table:only-child) {
+  padding: 0;
+  overflow: auto;
 }
 
 /* -----------------------------------------------------------------------------
@@ -2332,6 +2383,9 @@ div.rule_long {
   .cat_list tr {display: flex; flex-wrap: wrap;}
   .cat_list td {flex: 0 0 50%;}
   td.label {white-space: normal;}
+  form.send_form[name='invite'] {padding: var(--sp--medium);}
+  form[name='invite'] .field_div {flex-direction: column; align-items: stretch; gap: var(--sp--puny);}
+  form[name='invite'] .field_div .label {flex: none; text-align: left;}
   table.layout:has(td.label) td[colspan='2']:has(>input[type='submit']) {padding-left: var(--sp--small);}
   :root {--sz--avatar: 72px;}
   .forum_post td.body {padding: var(--sp--medium);}
