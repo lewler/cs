@@ -1,4 +1,4 @@
-# Django for Site
+# Django Adapted
 
 A user stylesheet in three variants.
 
