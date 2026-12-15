@@ -14,31 +14,47 @@
       src: url(assets/fonts/inter-variable.woff2) format('woff2');
     }
 
+    /* The greys of palette/, with the accents of Django Adapted */
     :root {
       color-scheme: dark;
-      --bg: #171616;
-      --panel: #232222;
-      --field: #0c0c0c;
-      --text: #aeadac;
-      --strong: #f9f7f5;
-      --accent: #d4b79f;
-      --button: #6a5c50;
-      --button-hover: #7f6e5f;
+      --bg: #000;
+      --panel: #101010;
+      --field: #1a1a1a;
+      --text: #a8a8a8;
+      --strong: #f2f2f2;
+      --accent: #ffb454;
+      --button: #ffb454;
+      --button-hover: #ffc77d;
+      --button-text: #000;
       --shadow: rgba(0, 0, 0, .3) 0 4px 12px;
+    }
+
+    /* The Showtime panel takes its own accents */
+    .showtime {
+      --accent: #ff5cad;
+      --button: linear-gradient(90deg, #ff3d9a, #ff8a3d);
+      --button-hover: linear-gradient(90deg, #ff66b0, #ffa366);
     }
 
     @media (prefers-color-scheme: light) {
       :root {
         color-scheme: light;
-        --bg: #f7f5f3;
-        --panel: #ebe9e7;
-        --field: #fafafa;
-        --text: #5d5c5b;
-        --strong: #353433;
-        --accent: #62554a;
-        --button: #7e6d5f;
-        --button-hover: #8c796a;
+        --bg: #f2f2f2;
+        --panel: #e8e8e8;
+        --field: #dedede;
+        --text: #4d4d4d;
+        --strong: #0d0d0d;
+        --accent: #9a4f00;
+        --button: #b35c00;
+        --button-hover: #a35400;
+        --button-text: #fff;
         --shadow: rgba(0, 0, 0, .12) 0 4px 12px;
+      }
+
+      .showtime {
+        --accent: #a00f5a;
+        --button: linear-gradient(90deg, #c2136e, #c2410c);
+        --button-hover: linear-gradient(90deg, #ad1062, #ad3a0b);
       }
     }
 
@@ -131,7 +147,7 @@
     button {
       flex: 0 0 auto;
       background: var(--button);
-      color: #fcfcfc;
+      color: var(--button-text);
       font: inherit;
       font-size: 12px;
       font-weight: 700;
@@ -178,7 +194,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="showtime">
       <h2>Showtime</h2>
       <p>True black or soft white, with hot pink, orange and cyan.</p>
 
