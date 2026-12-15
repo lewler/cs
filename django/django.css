@@ -2542,6 +2542,9 @@ div.rule_long {
   /* A search field fills its cell instead of running past the panel */
   table.layout td>input[type='search'] {width: 100%;}
   :root {--sz--avatar: 72px;}
+  /* Forum index: the last poster sits on a line of its own under the topic,
+     not floated to the right of it */
+  .last_poster.float_right {display: block; float: none; clear: both; text-align: left;}
   .forum_post td.body {padding: var(--sp--medium);}
   .forum_post .colhead_dark td {padding: var(--sp--small) var(--sp--medium);}
 }
