@@ -903,19 +903,33 @@ div.notice a {
   font-weight: var(--fw--bold);
 }
 
-.usernameClass_2 a  {color: var(--c--user--2);}
-.usernameClass_3 a  {color: var(--c--user--3);}
-.usernameClass_4 a  {color: var(--c--user--4);}
-.usernameClass_5 a  {color: var(--c--user--5);}
-.usernameClass_6 a  {color: var(--c--user--6);}
-.usernameClass_7 a  {color: var(--c--user--7);}
-.usernameClass_8 a  {color: var(--c--user--8);}
-.usernameClass_9 a  {color: var(--c--user--9);}
-.usernameClass_11 a {color: var(--c--user--11);}
-.usernameClass_15 a {color: var(--c--user--15);}
+/* Each class sets the colour; one rule applies it. That rule is specific
+   enough to hold in table headings (forum post headers) and in post text,
+   where plain links have colours of their own. */
+.usernameClass_2  {--c--user: var(--c--user--2);}
+.usernameClass_3  {--c--user: var(--c--user--3);}
+.usernameClass_4  {--c--user: var(--c--user--4);}
+.usernameClass_5  {--c--user: var(--c--user--5);}
+.usernameClass_6  {--c--user: var(--c--user--6);}
+.usernameClass_7  {--c--user: var(--c--user--7);}
+.usernameClass_8  {--c--user: var(--c--user--8);}
+.usernameClass_9  {--c--user: var(--c--user--9);}
+.usernameClass_11 {--c--user: var(--c--user--11);}
+.usernameClass_15 {--c--user: var(--c--user--15);}
 
-[class*='usernameClass_'] a:hover {
+[class*='usernameClass_'][class*='usernameSpan'] a {
+  color: var(--c--user, var(--c--fg--primary));
+}
+
+[class*='usernameClass_'][class*='usernameSpan'] a:hover {
   color: var(--c--ac--tx);
+}
+
+/* The site's "boring usernames" setting: names take the colour of the text
+   around them */
+body.style_boring_usernames .usernameSpan>a,
+body.style_boring_usernames .usernameSpanBold>a {
+  color: inherit;
 }
 
 .donor_icon, .badge_icon img {
