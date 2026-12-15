@@ -1697,6 +1697,19 @@ a.torrent_name,
   padding: 2px var(--sp--small);
 }
 
+/* The full media info opens from a spoiler button, but it is not a spoiler:
+   show it as plain text, not blacked out until hovered */
+.torrentdetails .spoiler {
+  background: none !important;
+  color: inherit !important;
+  padding: var(--sp--tiny) 0;
+}
+
+/* Screenshots sit clear of the button that shows them */
+#screenshots>input+div {
+  margin-top: var(--sp--small);
+}
+
 #screenshots img.thumbnail {
   width: 100%;
   max-width: 252px;
