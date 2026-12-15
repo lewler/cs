@@ -1818,6 +1818,32 @@ div.collage_image {
   margin-bottom: var(--sp--tiny);
 }
 
+/* Settings page: the sections are a list of links under the heading, not
+   headings themselves */
+#settings_sections li>h2 {
+  font-size: var(--fs--medium);
+  font-weight: var(--fw--regular);
+  text-transform: none;
+}
+
+#settings_sections li>h2>a {
+  display: block;
+  color: var(--c--fg--secondary);
+  padding: var(--sp--tiny) 0;
+}
+
+#settings_sections li>h2>a:hover {
+  color: var(--c--ac--tx);
+}
+
+#settings_sections li:has(>h2)+li:has(>h2) {
+  border-top: 1px solid var(--c--tr--fg--most);
+}
+
+#settings_sections li:has(>input[type='text']) {
+  margin-top: var(--sp--small);
+}
+
 .navigation_list, .navigation_list ol {
   margin: 0;
 }
@@ -2380,10 +2406,7 @@ div.rule_long {
      a small button in the bottom corner. */
   #userform .settings_sidebar {min-height: 0;}
   #userform #settings_sections, #userform #settings_sections.fixed {width: auto; position: static;}
-  #settings_sections>ul {display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp--tiny) var(--sp--medium);}
-  #settings_sections>ul>li:has(>input) {grid-column: 1 / -1;}
-  #settings_sections>ul>li:has(>#submit) {position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 100;}
-  #settings_sections #submit {width: auto; margin: 0; box-shadow: var(--bs--large);}
+  #userform #settings_sections input[type='submit'] {width: auto; margin: 0; position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 100; box-shadow: var(--bs--large);}
   /* Room to scroll the last setting clear of the button */
   #userform {padding-bottom: 64px;}
   .torrent_table, .forum_index, .request_table, .collage_table, table.border {display: block; overflow-x: auto;}
