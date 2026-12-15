@@ -2404,6 +2404,13 @@ div.rule_long {
   .forum_post .colhead_dark td {padding: var(--sp--small) var(--sp--medium);}
 }
 
+/* Phones: main menu items are as wide as their labels, not a quarter of the
+   row each, so the menu fits on two rows instead of three */
+@media screen and (max-width: 440px) {
+  #menu>ul>li {flex: 1 0 auto;}
+  #menu>ul>li>a {font-size: var(--fs--tiny); padding: 0 var(--sp--tiny);}
+}
+
 /* Torrent pages: a narrower sidebar, so the artwork takes less room */
 @media screen and (min-width: 861px) {
   #torrents .main_column {width: 73%;}
