@@ -2624,6 +2624,10 @@ div.rule_long {
   .torrent .group_info>.float_right {float: none; text-align: left; margin-bottom: 2px;}
   .torrent .group_info>.float_right>br {display: none;}
   .torrent .group_info>.float_right>.add_bookmark {float: none; margin-left: var(--sp--tiny);}
+  /* On a group heading the bookmark is a line of its own under the title, at
+     the left edge. The line break after it would leave an empty line. */
+  .group_info>.add_bookmark.float_right {display: block; float: none; text-align: left;}
+  .group_info>.add_bookmark.float_right+br {display: none;}
   /* Forum index: the last poster sits on a line of its own under the topic,
      not floated to the right of it */
   .last_poster.float_right {display: block; float: none; clear: both; text-align: left;}
