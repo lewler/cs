@@ -2374,6 +2374,18 @@ div.rule_long {
   /* User page: the sidebar is first in the markup; show the profile first */
   #user div:has(>.main_column):has(>.sidebar) {display: flex; flex-direction: column;}
   #user .sidebar {order: 1;}
+  /* Settings page: the base stylesheet pins the section menu to the top of the
+     screen once the page scrolls, where it covers the settings. Here the menu
+     stays in the page, above the settings, and only the save button follows:
+     a small button in the bottom corner. */
+  #userform .settings_sidebar {min-height: 0;}
+  #userform #settings_sections, #userform #settings_sections.fixed {width: auto; position: static;}
+  #settings_sections>ul {display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp--tiny) var(--sp--medium);}
+  #settings_sections>ul>li:has(>input) {grid-column: 1 / -1;}
+  #settings_sections>ul>li:has(>#submit) {position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 100;}
+  #settings_sections #submit {width: auto; margin: 0; box-shadow: var(--bs--large);}
+  /* Room to scroll the last setting clear of the button */
+  #userform {padding-bottom: 64px;}
   .torrent_table, .forum_index, .request_table, .collage_table, table.border {display: block; overflow-x: auto;}
   .box.pad, .box>.pad, .box>.body, .box>ul, .box>ol {padding: var(--sp--medium);}
   .box>.head {padding: var(--sp--medium) var(--sp--medium) 0;}
