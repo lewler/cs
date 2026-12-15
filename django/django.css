@@ -1655,6 +1655,24 @@ table.staff+br {
   border-top: 2px solid var(--c--bg--primary);
 }
 
+/* Collections: the rows of the table do not agree on their columns. A torrent
+   in a group has seven, a production with one recording six, so its title
+   lands in a narrow column and its numbers one column to the left. An empty
+   cell in front of it restores the count; the two empty cells take no room,
+   so the title starts where the group titles do. A group heading is a column
+   short at the other end. */
+#collage tr.torrent:has(>td:first-child:empty)::before,
+#collage tr.group::after {
+  display: table-cell;
+  content: '';
+  border-top: 2px solid var(--c--bg--primary);
+}
+
+#collage tr.torrent>td:first-child:empty {
+  width: 0;
+  padding: 0;
+}
+
 .torrent_artists {
   color: var(--c--fg--tertiary);
 }
