@@ -758,19 +758,29 @@ td.small {
   cursor: default;
 }
 
+/* A compact button centred on its line of text. The base stylesheet clips
+   its overflow, which would sit it on the line by its bottom edge. */
 .spoilerButton {
   display: inline-block;
   color: var(--c--ac--tx);
   font-size: var(--fs--tiny);
   font-weight: var(--fw--bold);
   text-transform: uppercase;
-  margin: 4px 0;
-  padding: 4px 8px;
+  margin: 2px 0 2px 2px;
+  padding: 0 8px;
   border: 2px solid;
   border-radius: var(--br--small);
+  overflow: visible;
+  vertical-align: middle;
 }
 
-.spoilerButton:hover {
+/* #content outranks the link colours of posts and descriptions */
+#content .spoilerButton {
+  color: var(--c--ac--tx);
+}
+
+.spoilerButton:hover,
+#content .spoilerButton:hover {
   background: var(--c--ac--fg);
   color: var(--c--bg--input);
   border-color: var(--c--ac--tx);
@@ -779,6 +789,21 @@ td.small {
 .spoilerContainer {
   display: block;
   margin: 4px 0;
+}
+
+/* Text behind a Show button is plain once shown: it is a quiet inset block,
+   not blacked out a second time */
+blockquote.spoiler {
+  background: var(--c--bg--primary) !important;
+  color: var(--c--fg--secondary) !important;
+  font-style: normal;
+  margin: var(--sp--puny) 0 var(--sp--tiny);
+  padding: var(--sp--small) var(--sp--medium);
+  cursor: auto;
+}
+
+blockquote.spoiler::before {
+  content: none;
 }
 
 /* BBCode text sizes (the shoutbox reuses .size1-.size3 on a div) */
