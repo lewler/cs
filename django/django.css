@@ -146,17 +146,25 @@
   --c--ratio--3: var(--c--yellow);
   --c--ratio--4: var(--c--green);
 
-  /* Color user classes, lowest rank to highest, then staff */
-  --c--user--2:  var(--c--fg--primary);
-  --c--user--3:  var(--c--tx--gray);
-  --c--user--4:  var(--c--tx--teal);
-  --c--user--5:  var(--c--tx--cyan);
-  --c--user--6:  var(--c--tx--green);
-  --c--user--7:  var(--c--tx--yellow);
-  --c--user--8:  var(--c--tx--orange);
-  --c--user--9:  var(--c--tx--pink);
-  --c--user--11: var(--c--tx--blue);
-  --c--user--15: var(--c--tx--purple);
+  /* Color user classes. The number is the site's class id.
+     Ranks, lowest to highest */
+  --c--user--2:  var(--c--fg--primary); /* Casting Call */
+  --c--user--3:  var(--c--tx--gray);    /* Call Back */
+  --c--user--4:  var(--c--tx--teal);    /* Understudy */
+  --c--user--5:  var(--c--tx--cyan);    /* Ensemble Role */
+  --c--user--6:  var(--c--tx--green);   /* Featured Role */
+  --c--user--7:  var(--c--tx--yellow);  /* Supporting Role */
+  --c--user--8:  var(--c--tx--orange);  /* Lead Role */
+  --c--user--9:  var(--c--tx--pink);    /* Starring Role */
+  /* Honorary classes take the accent of the scheme */
+  --c--user--20: var(--c--ac--tx);      /* Guest of Honor */
+  --c--user--21: var(--c--ac--tx);      /* VIP */
+  --c--user--23: var(--c--ac--tx);      /* Torrent Celebrity */
+  --c--user--24: var(--c--ac--tx);      /* Legend */
+  /* Staff: blue to purple */
+  --c--user--11: var(--c--tx--blue);    /* Moderator */
+  --c--user--22: color-mix(in srgb, var(--c--tx--blue), var(--c--tx--purple)); /* Administrator */
+  --c--user--15: var(--c--tx--purple);  /* SysOp */
 
   /* Font family */
   --ff--primary: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
@@ -916,6 +924,11 @@ div.notice a {
 .usernameClass_9  {--c--user: var(--c--user--9);}
 .usernameClass_11 {--c--user: var(--c--user--11);}
 .usernameClass_15 {--c--user: var(--c--user--15);}
+.usernameClass_20 {--c--user: var(--c--user--20);}
+.usernameClass_21 {--c--user: var(--c--user--21);}
+.usernameClass_22 {--c--user: var(--c--user--22);}
+.usernameClass_23 {--c--user: var(--c--user--23);}
+.usernameClass_24 {--c--user: var(--c--user--24);}
 
 [class*='usernameClass_'][class*='usernameSpan'] a {
   color: var(--c--user, var(--c--fg--primary));
@@ -930,6 +943,26 @@ div.notice a {
 body.style_boring_usernames .usernameSpan>a,
 body.style_boring_usernames .usernameSpanBold>a {
   color: inherit;
+}
+
+/* The site's "Beluga usernames" setting: the class colours of the Beluga
+   stylesheet in place of the scheme's own */
+body.style_beluga_usernames {
+  --c--user--2:  #fff;
+  --c--user--3:  #bec2cc;
+  --c--user--4:  #4aac85;
+  --c--user--5:  #5ecea6;
+  --c--user--6:  #78dfaf;
+  --c--user--7:  #97ecb0;
+  --c--user--8:  #b7f8af;
+  --c--user--9:  #cdffae;
+  --c--user--20: #fac55f;
+  --c--user--21: #f9b35e;
+  --c--user--23: #f8a45d;
+  --c--user--24: #f7995b;
+  --c--user--11: #4be0d5;
+  --c--user--22: #41c7bd;
+  --c--user--15: #3cb7b5;
 }
 
 .donor_icon, .badge_icon img {
