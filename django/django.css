@@ -5,7 +5,7 @@
   Adapted from the Django theme for ptp by jimpalompa
   Original stylesheet: github.com/jimpalompa/ptp
 
-  The colours, type scale, spacing and component looks are the original's.
+  The colors, type scale, spacing and component looks are the original's.
   The selectors are rewritten.
 
 ----------------------------------------------------------------------------- */
@@ -911,9 +911,9 @@ div.notice a {
   font-weight: var(--fw--bold);
 }
 
-/* Each class sets the colour; one rule applies it. That rule is specific
+/* Each class sets the color; one rule applies it. That rule is specific
    enough to hold in table headings (forum post headers) and in post text,
-   where plain links have colours of their own. */
+   where plain links have colors of their own. */
 .usernameClass_2  {--c--user: var(--c--user--2);}
 .usernameClass_3  {--c--user: var(--c--user--3);}
 .usernameClass_4  {--c--user: var(--c--user--4);}
@@ -938,14 +938,14 @@ div.notice a {
   color: var(--c--ac--tx);
 }
 
-/* The site's "boring usernames" setting: names take the colour of the text
+/* The site's "boring usernames" setting: names take the color of the text
    around them */
 body.style_boring_usernames .usernameSpan>a,
 body.style_boring_usernames .usernameSpanBold>a {
   color: inherit;
 }
 
-/* The site's "Beluga usernames" setting: the class colours of the Beluga
+/* The site's "Beluga usernames" setting: the class colors of the Beluga
    stylesheet in place of the scheme's own */
 body.style_beluga_usernames {
   --c--user--2:  #fff;

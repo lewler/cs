@@ -1,6 +1,6 @@
 # Django Adapted
 
-A user stylesheet in two colour schemes, each in three variants.
+A user stylesheet in two color schemes, each in three variants.
 
 | Scheme | Auto | Dark | Light |
 |---|---|---|---|
@@ -10,9 +10,9 @@ A user stylesheet in two colour schemes, each in three variants.
 Auto follows the system setting: dark or light.
 
 All the rules are in `django/django.css`. Every other file imports it and sets
-colour variables; `palette/` holds the greys the two schemes share.
+color variables; `palette/` holds the greys the two schemes share.
 
-`django/` also keeps the original themes' colours for reference: `django.css`
+`django/` also keeps the original themes' colors for reference: `django.css`
 by itself is the dark one, `broomhilda.css` the light one and `wotan.css` follows
 the system setting.
 
@@ -23,7 +23,7 @@ The published addresses are listed on this repository's GitHub Pages site.
 The design is the work of **jimpalompa**. This is an adaptation of the Django,
 Broomhilda and Wotan themes, written for another site. The type scale, spacing
 and component looks are the original's; the selectors were rewritten to fit
-different markup, and the colours of the two schemes are new.
+different markup, and the colors of the two schemes are new.
 
 - Original themes: https://jimpalompa.github.io/ptp/
 - Original source: https://github.com/jimpalompa/ptp

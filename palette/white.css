@@ -4,7 +4,7 @@
 
   The greys of the light schemes: the black palette turned inside out.
   Not a theme by itself. Loaded after django.css by django-adapted/light.css and
-  showtime/light.css, which add the accent colours.
+  showtime/light.css, which add the accent colors.
 
 ----------------------------------------------------------------------------- */
 
@@ -80,7 +80,7 @@
   --c--tx--free:        var(--c--ac--2);
 }
 
-/* Posts and wiki articles carry colours written for a dark page (yellow, lime,
+/* Posts and wiki articles carry colors written for a dark page (yellow, lime,
    cyan). Halving their brightness keeps the hue and makes them readable here. */
 #content span[style*='color:'] {
   filter: brightness(.5);
@@ -90,7 +90,7 @@
   filter: none;
 }
 
-/* Beluga's username colours are pale, made for a dark page. Mixed with black
+/* Beluga's username colors are pale, made for a dark page. Mixed with black
    they keep their hue and read on a light one. */
 body.style_beluga_usernames [class*='usernameClass_'][class*='usernameSpan'] a:not(:hover) {
   color: color-mix(in srgb, var(--c--user, #fff) 45%, #000);

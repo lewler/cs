@@ -83,9 +83,9 @@
 }
 
 /* -----------------------------------------------------------------------------
-  Inline colours
+  Inline colors
 
-  Posts and wiki articles carry colours written for a dark page (yellow, lime,
+  Posts and wiki articles carry colors written for a dark page (yellow, lime,
   cyan). Halving their brightness keeps the hue and makes them readable here.
 ----------------------------------------------------------------------------- */
 
