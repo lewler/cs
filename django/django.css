@@ -1571,6 +1571,17 @@ form[name='invite'] .field_div input[type='text'] {
   overflow: auto;
 }
 
+/* Staff page: each group heading stands clear of the text above it and of
+   its table. The markup spaces the groups with a line break, which the
+   heading's margin replaces. */
+h3:has(+table.staff) {
+  margin: var(--sp--x-large) 0 var(--sp--small);
+}
+
+table.staff+br {
+  display: none;
+}
+
 /* -----------------------------------------------------------------------------
   Torrents
 ----------------------------------------------------------------------------- */
@@ -2460,6 +2471,8 @@ div.rule_long {
   .mediainfo>tbody>tr>td {padding: 0 0 var(--sp--tiny);}
   .mediainfo table.nobr {white-space: normal;}
   .mediainfo table td:first-child {width: 40%;}
+  /* Staff page: remarks wrap instead of pushing the table past its panel */
+  table.staff td.nobr {white-space: normal;}
   .box.pad, .box>.pad, .box>.body, .box>ul, .box>ol {padding: var(--sp--medium);}
   .box>.head {padding: var(--sp--medium) var(--sp--medium) 0;}
   .box>.head:last-child {padding-bottom: var(--sp--medium);}
