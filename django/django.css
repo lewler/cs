@@ -1656,21 +1656,53 @@ table.staff+br {
 }
 
 /* Collections: the rows of the table do not agree on their columns. A torrent
-   in a group has seven, a production with one recording six, so its title
-   lands in a narrow column and its numbers one column to the left. An empty
-   cell in front of it restores the count; the two empty cells take no room,
-   so the title starts where the group titles do. A group heading is a column
-   short at the other end. */
-#collage tr.torrent:has(>td:first-child:empty)::before,
-#collage tr.group::after {
-  display: table-cell;
-  content: '';
-  border-top: 2px solid var(--c--bg--primary);
+   in a group has seven, a group heading and a production with one recording
+   six, so titles land in a narrow column and numbers under the wrong heading.
+   Here every row is a grid of its own with the same six columns, and each
+   kind of row places its cells on it:
+
+     toggle | title | size | snatches | seeders | leechers
+
+   A torrent, in a group or alone, starts at the left edge, under the toggle
+   column; a group heading keeps the toggle and starts its title beside it. */
+#collage table:has(>tbody>tr.torrent_row),
+#collage table:has(>tbody>tr.torrent_row)>tbody {
+  display: block;
 }
 
+#collage table:has(>tbody>tr.torrent_row)>tbody>tr:not(.hidden) {
+  display: grid;
+  grid-template-columns: 48px 1fr var(--sz--collage--size, 88px) repeat(3, var(--sz--collage--count, 48px));
+}
+
+#collage table:has(>tbody>tr.torrent_row)>tbody>tr>td {
+  align-content: center;
+  width: auto;
+  min-width: 0;
+}
+
+/* Heading row: the last four cells are the numbers and the one before them
+   the title; anything in front of that is an empty spacer */
+#collage table:has(>tbody>tr.torrent_row)>tbody>tr:not(.group, .torrent_row)>td:nth-last-child(n+6):not(:first-child),
 #collage tr.torrent>td:first-child:empty {
-  width: 0;
-  padding: 0;
+  display: none;
+}
+
+#collage table:has(>tbody>tr.torrent_row)>tbody>tr:not(.group, .torrent_row)>td:nth-last-child(5) {
+  grid-column: 2;
+}
+
+#collage table:has(>tbody>tr.torrent_row)>tbody>tr:not(.group, .torrent_row)>td:nth-last-child(4) {
+  text-align: right;
+}
+
+#collage tr.group>td[colspan] {
+  grid-column: 2 / -1;
+}
+
+#collage tr.group_torrent>td[colspan],
+#collage tr.torrent>td:first-child:empty+td {
+  grid-column: 1 / 3;
 }
 
 .torrent_artists {
@@ -2521,6 +2553,8 @@ div.rule_long {
   /* Room to scroll the last setting clear of the button */
   #userform {padding-bottom: 64px;}
   .torrent_table, .forum_index, .request_table, .collage_table, table.border {display: block; overflow-x: auto;}
+  /* Collections: narrower number columns leave room for the titles */
+  #collage {--sz--collage--size: 72px; --sz--collage--count: 36px;}
   /* Torrent page: the details table fits the screen instead of scrolling
      sideways. Its columns have set widths, so nothing inside can widen it;
      what is inside wraps, and the media summary stacks. */
