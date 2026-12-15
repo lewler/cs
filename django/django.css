@@ -2310,6 +2310,22 @@ td.body a:hover,
   opacity: .6;
 }
 
+@media screen and (min-width: 861px) {
+  .bbcode_bar {
+    container-type: inline-size;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .bbcode_bar>li {
+    white-space: nowrap;
+  }
+
+  .bbcode_bar>li>a {
+    padding: 0 clamp(1px, (100cqw - 480px) / 44, 6px);
+  }
+}
+
 .bbcode_bar .emoji_box {
   background: var(--c--bg--tertiary);
   border-radius: var(--br--small);
