@@ -1979,6 +1979,30 @@ div.collage_image {
   margin-bottom: var(--sp--tiny);
 }
 
+/* A field with its button on one row: the field takes the room that is left,
+   the button keeps its label on one line */
+.flex_input_container {
+  gap: var(--sp--tiny);
+  margin-bottom: var(--sp--tiny);
+}
+
+.flex_input_container>input[type='text'] {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.flex_input_container>input[type='submit'],
+.flex_input_container>button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.point_gift_box textarea {
+  min-height: 80px;
+}
+
 /* Settings page: the sections are a list of links under the heading, not
    headings themselves */
 #settings_sections li>h2 {
