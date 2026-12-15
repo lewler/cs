@@ -2410,6 +2410,9 @@ div.rule_long {
 
 @media screen and (max-width: 860px) {
   .main_column, .sidebar {float: none; width: 100%; padding-left: 0;}
+  /* A loose line at the end of the sidebar (the home page's Mastodon link)
+     keeps clear of the main column that now follows it */
+  .sidebar>div:last-child:not(.box) {margin-bottom: var(--sp--large);}
   /* User page: the sidebar is first in the markup; show the profile first */
   #user div:has(>.main_column):has(>.sidebar) {display: flex; flex-direction: column;}
   #user .sidebar {order: 1;}
