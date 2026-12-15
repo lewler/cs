@@ -1935,6 +1935,18 @@ div.box_image>.head {
   border-radius: var(--br--small);
 }
 
+/* Rows of covers (recent snatches and uploads on a user page): five equal
+   columns. The uploads carry a width of their own in the markup, which made
+   them smaller than the snatches. */
+div.collage_images {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+div.collage_images>div.collage_image {
+  width: auto !important;
+}
+
 .collage_images>div,
 div.collage_image {
   padding: var(--sp--puny);
