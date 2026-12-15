@@ -2489,9 +2489,10 @@ div.rule_long {
   /* A loose line at the end of the sidebar (the home page's Mastodon link)
      keeps clear of the main column that now follows it */
   .sidebar>div:last-child:not(.box) {margin-bottom: var(--sp--large);}
-  /* User page: the sidebar is first in the markup; show the profile first */
-  #user div:has(>.main_column):has(>.sidebar) {display: flex; flex-direction: column;}
-  #user .sidebar {order: 1;}
+  /* User and collection pages: the sidebar is first in the markup; show the
+     profile, or the contents of the collection, first */
+  :is(#user, #collage) div:has(>.main_column):has(>.sidebar) {display: flex; flex-direction: column;}
+  :is(#user, #collage) .sidebar {order: 1;}
   /* Settings page: the base stylesheet pins the section menu to the top of the
      screen once the page scrolls, where it covers the settings. Here the menu
      stays in the page, above the settings, and only the save button follows:
