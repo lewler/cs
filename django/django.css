@@ -2410,6 +2410,26 @@ div.rule_long {
   /* Room to scroll the last setting clear of the button */
   #userform {padding-bottom: 64px;}
   .torrent_table, .forum_index, .request_table, .collage_table, table.border {display: block; overflow-x: auto;}
+  /* Torrent page: the details table fits the screen instead of scrolling
+     sideways. Its columns have set widths, so nothing inside can widen it;
+     what is inside wraps, and the media summary stacks. */
+  #torrent_details {display: table; table-layout: fixed;}
+  #torrent_details>tbody>tr>td {overflow-wrap: break-word;}
+  #torrent_details>tbody>.colhead_dark>td {width: 32px; padding-left: 2px; padding-right: 2px; text-align: center;}
+  #torrent_details>tbody>.colhead_dark>td:first-child {width: auto; padding-left: var(--sp--small); text-align: left;}
+  #torrent_details>tbody>.colhead_dark>td:nth-child(2) {width: 72px; padding-right: var(--sp--tiny); text-align: right;}
+  #torrent_details>tbody>tr>.number_column {min-width: 0; padding-left: 2px; padding-right: 2px; text-align: center;}
+  #torrent_details>tbody>tr>.number_column.nobr {padding-right: var(--sp--tiny); text-align: right;}
+  #torrent_details>tbody>.torrentdetails>td {padding: var(--sp--small);}
+  .torrentdetails blockquote {padding: var(--sp--small);}
+  .filelist_table {table-layout: fixed;}
+  .filelist_table td, .filelist_table td:first-child {word-break: normal; overflow-wrap: break-word;}
+  .filelist_table .colhead_dark>td:last-child {width: 80px;}
+  .filelist_table .number_column.nobr {min-width: 0;}
+  .mediainfo, .mediainfo>tbody, .mediainfo>tbody>tr, .mediainfo>tbody>tr>td {display: block;}
+  .mediainfo>tbody>tr>td {padding: 0 0 var(--sp--tiny);}
+  .mediainfo table.nobr {white-space: normal;}
+  .mediainfo table td:first-child {width: 40%;}
   .box.pad, .box>.pad, .box>.body, .box>ul, .box>ol {padding: var(--sp--medium);}
   .box>.head {padding: var(--sp--medium) var(--sp--medium) 0;}
   .box>.head:last-child {padding-bottom: var(--sp--medium);}
