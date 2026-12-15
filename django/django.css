@@ -2606,6 +2606,12 @@ div.rule_long {
   table.layout td>input[type='search'],
   td.label+td input:is([type='text'], [type='search'], [type='email'], [type='url'], [type='password']):not([size='1'], [size='2'], [size='3'], [size='4'], [size='5'], [size='6'], [size='7'], [size='8'], [size='9']) {width: 100%;}
   :root {--sz--avatar: 72px;}
+  /* Torrent list: on a row with a single torrent, the download and report
+     links and the bookmark are one line at the left edge, above the title,
+     instead of floated to the right in a cell too narrow for that */
+  .torrent .group_info>.float_right {float: none; text-align: left; margin-bottom: 2px;}
+  .torrent .group_info>.float_right>br {display: none;}
+  .torrent .group_info>.float_right>.add_bookmark {float: none; margin-left: var(--sp--tiny);}
   /* Forum index: the last poster sits on a line of its own under the topic,
      not floated to the right of it */
   .last_poster.float_right {display: block; float: none; clear: both; text-align: left;}
