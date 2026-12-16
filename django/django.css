@@ -1970,13 +1970,16 @@ div.box_image>.head {
   padding: var(--sp--small) 0;
 }
 
-/* Artwork at its own size, centred; scaled down only when wider than the panel */
+/* Artwork fills the width of its panel, growing or shrinking to fit. A very
+   tall picture stops at a set height and is centred, never cropped. */
 .box_image img,
 #covers img {
   display: block;
-  width: auto;
+  width: 100%;
   max-width: 100%;
   height: auto;
+  max-height: 640px;
+  object-fit: contain;
   margin: 0 auto;
   border-radius: var(--br--small);
   cursor: zoom-in;
