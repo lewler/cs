@@ -1915,6 +1915,17 @@ a.torrent_name,
   margin: var(--sp--small) 0;
 }
 
+/* Peer, snatch and download lists: a wide list scrolls sideways within the
+   details instead of running past them, and sits clear of its heading */
+.torrentdetails :is([id^='peers_'], [id^='snatches_'], [id^='downloads_']) {
+  margin: var(--sp--small) 0;
+  overflow-x: auto;
+}
+
+.torrentdetails :is([id^='peers_'], [id^='snatches_'], [id^='downloads_'])>h4 {
+  margin-bottom: var(--sp--tiny);
+}
+
 .filelist_table, .mediainfo {
   background: var(--c--bg--secondary);
   margin: var(--sp--tiny) 0;
