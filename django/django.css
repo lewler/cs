@@ -1659,6 +1659,51 @@ form[name='invite'] .field_div input[type='text'] {
   max-width: 100%;
 }
 
+/* Collection page, add a production: the field and its button share a row
+   with the hint beneath; the batch box has the hint, then the button, below */
+/* The hidden individual form sits right after the heading while the batch
+   form shows: that is not a collapsed panel, so no extra space under it */
+.box.box_addtorrent>.head:has(+.hidden) {
+  padding-bottom: 0;
+}
+
+.box_addtorrent .add_form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--sp--tiny);
+}
+
+.box_addtorrent .add_form :is(input[type='text'], textarea) {
+  display: block;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.box_addtorrent .add_form input[type='submit'] {
+  margin: 0;
+}
+
+.box_addtorrent .add_form>span {
+  grid-column: 1 / -1;
+  color: var(--c--fg--secondary);
+  font-size: var(--fs--tiny);
+}
+
+.box_addtorrent .add_form:has(textarea) {
+  grid-template-columns: 1fr;
+  justify-items: start;
+}
+
+.box_addtorrent .add_form:has(textarea)>.field_div {
+  justify-self: stretch;
+}
+
+.box_addtorrent .add_form:has(textarea)>.submit_div {
+  order: 1;
+}
+
 /* A panel that holds nothing but a table: the table fills it edge to edge */
 #content>.box.pad:has(>table:only-child) {
   padding: 0;
