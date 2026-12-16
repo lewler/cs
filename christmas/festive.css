@@ -1,0 +1,248 @@
+/* -----------------------------------------------------------------------------
+
+  Christmas decorations
+
+  The festive font, falling snow, a string of lights, snow on the panels and
+  a candy cane under the active menu item.
+  Not a theme by itself. Loaded by christmas/dark.css and christmas/light.css,
+  which set the colors.
+
+  Font: Mountains of Christmas by Tart Workshop, Apache License 2.0.
+
+----------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Mountains of Christmas';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/mountains-of-christmas-400.woff2) format('woff2');
+  /* Everything but the digits: the face draws a zero like a small o, so
+     numbers fall through to the body font */
+  unicode-range: U+0000-002F, U+003A-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+  font-family: 'Mountains of Christmas';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../assets/fonts/mountains-of-christmas-700.woff2) format('woff2');
+  /* Everything but the digits: the face draws a zero like a small o, so
+     numbers fall through to the body font */
+  unicode-range: U+0000-002F, U+003A-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122;
+}
+
+:root {
+  --ff--festive: 'Mountains of Christmas', var(--ff--primary);
+
+  /* Bulbs of the string of lights */
+  --c--xmas--bulb--1: #ff3b3b;
+  --c--xmas--bulb--2: #ffc93c;
+  --c--xmas--bulb--3: #35d07f;
+  --c--xmas--bulb--4: #4aa8ff;
+
+  /* Active menu item: red stripes, with a candy cane along the bottom */
+  --c--menu--active:
+    repeating-linear-gradient(135deg, #fff 0 6px, #e02b2b 6px 12px) bottom / 100% 5px no-repeat,
+    repeating-linear-gradient(135deg, var(--c--ac--bg) 0 12px, var(--c--ac--bg--shade) 12px 24px);
+  --c--menu--active--hover:
+    repeating-linear-gradient(135deg, #fff 0 6px, #e02b2b 6px 12px) bottom / 100% 5px no-repeat,
+    repeating-linear-gradient(135deg, var(--c--ac--bg--tint) 0 12px, var(--c--ac--bg) 12px 24px);
+}
+
+/* -----------------------------------------------------------------------------
+  Font: headings, the menu and panel titles. Body text and tables keep Inter.
+----------------------------------------------------------------------------- */
+
+h1, h2, h3, h4,
+#menu>ul>li>a,
+.box>.head,
+#minishoutbox>.head {
+  font-family: var(--ff--festive);
+  letter-spacing: var(--ls--more);
+}
+
+/* The festive face runs small: each size goes up a step or two */
+h1 {font-size: 1.625rem;}
+h2 {font-size: 1.5rem;}
+h3, .box h3 {font-size: 1.25rem;}
+h4, .box h4 {font-size: 1.125rem;}
+
+#menu>ul>li>a {font-size: 1.0625rem;}
+
+.box>.head,
+#minishoutbox>.head {font-size: 1.1875rem;}
+
+/* Small print in a panel title stays readable */
+.box>.head .time,
+.box>.head .float_right {
+  font-family: var(--ff--primary);
+  letter-spacing: normal;
+}
+
+/* -----------------------------------------------------------------------------
+  String of lights along the top of the page
+----------------------------------------------------------------------------- */
+
+/* Room for the lights above the logo */
+#header {
+  margin-top: 22px;
+}
+
+html {
+  position: relative;
+}
+
+html::before,
+html::after {
+  height: 26px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  content: '';
+}
+
+/* The wire, and every other bulb */
+html::before {
+  background:
+    radial-gradient(circle at 50% 11px, var(--c--xmas--bulb--1) 0 4.5px, transparent 5.5px) 0 0 / 168px 26px repeat-x,
+    radial-gradient(circle at 50% 14px, var(--c--xmas--bulb--3) 0 4.5px, transparent 5.5px) 84px 0 / 168px 26px repeat-x,
+    radial-gradient(ellipse 50% 9px at 50% -2px, transparent 0 calc(100% - 1.5px), var(--c--xmas--wire) calc(100% - 1.5px) 100%, transparent calc(100% + 1px)) 21px 0 / 42px 26px repeat-x;
+  filter: drop-shadow(0 0 5px var(--c--xmas--glow));
+  animation: xmas-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+/* The bulbs in between, lit in turn with the others */
+html::after {
+  background:
+    radial-gradient(circle at 50% 14px, var(--c--xmas--bulb--2) 0 4.5px, transparent 5.5px) 42px 0 / 168px 26px repeat-x,
+    radial-gradient(circle at 50% 11px, var(--c--xmas--bulb--4) 0 4.5px, transparent 5.5px) 126px 0 / 168px 26px repeat-x;
+  filter: drop-shadow(0 0 5px var(--c--xmas--glow));
+  animation: xmas-twinkle 2.4s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes xmas-twinkle {
+  0%, 35% {opacity: 1;}
+  100%    {opacity: .35;}
+}
+
+/* -----------------------------------------------------------------------------
+  Falling snow
+
+  Two fixed layers over the page, each four grids of dots. No two grids share
+  a width, so the flakes never line up. Every grid's height divides the
+  distance a layer falls, so the pattern lands on itself and never jumps.
+  The fall is `translate` and the sway is `transform`: both stay off the main
+  thread. Clicks pass through.
+----------------------------------------------------------------------------- */
+
+body::before,
+body::after {
+  position: fixed;
+  z-index: 300;
+  pointer-events: none;
+  will-change: transform, translate;
+  content: '';
+}
+
+/* Near flakes: larger and faster. Falls 720px a loop */
+body::before {
+  inset: -720px -24px 0;
+  background:
+    radial-gradient(circle, var(--c--xmas--snow) 0 2.5px, transparent 3.5px) 30px 50px / 263px 180px,
+    radial-gradient(circle, var(--c--xmas--snow) 0 2px, transparent 3px) 170px 190px / 331px 240px,
+    radial-gradient(circle, var(--c--xmas--snow) 0 3px, transparent 4px) 110px 20px / 397px 360px,
+    radial-gradient(circle, var(--c--xmas--snow) 0 2px, transparent 3px) 290px 450px / 457px 720px;
+  opacity: .9;
+  animation: xmas-snow-near 34s linear infinite, xmas-sway 9s ease-in-out infinite alternate;
+}
+
+/* Far flakes: smaller and slower. Falls 600px a loop */
+body::after {
+  inset: -600px -24px 0;
+  background:
+    radial-gradient(circle, var(--c--xmas--snow) 0 1.5px, transparent 2.5px) 60px 120px / 211px 150px,
+    radial-gradient(circle, var(--c--xmas--snow) 0 1px, transparent 2px) 150px 30px / 277px 200px,
+    radial-gradient(circle, var(--c--xmas--snow) 0 1.5px, transparent 2.5px) 20px 220px / 349px 300px,
+    radial-gradient(circle, var(--c--xmas--snow) 0 1px, transparent 2px) 210px 390px / 431px 600px;
+  opacity: .6;
+  animation: xmas-snow-far 56s linear infinite, xmas-sway 13s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes xmas-snow-near {
+  to {translate: 0 720px;}
+}
+
+@keyframes xmas-snow-far {
+  to {translate: 0 600px;}
+}
+
+@keyframes xmas-sway {
+  from {transform: translateX(-20px);}
+  to   {transform: translateX(20px);}
+}
+
+/* -----------------------------------------------------------------------------
+  Snow lying on the top edge of the panels, drawn inside them.
+  Each drift has a faint edge under it, which is what shows on a light panel.
+----------------------------------------------------------------------------- */
+
+div.box,
+#minishoutbox>.head {
+  background-image:
+    radial-gradient(ellipse 50% 100% at 50% 0, var(--c--xmas--cap) 0 96%, transparent 100%),
+    radial-gradient(ellipse 50% 100% at 50% 0, var(--c--xmas--cap) 0 96%, transparent 100%),
+    linear-gradient(var(--c--xmas--cap), var(--c--xmas--cap)),
+    radial-gradient(ellipse 50% 100% at 50% 0, var(--c--xmas--cap--edge) 0 96%, transparent 100%),
+    radial-gradient(ellipse 50% 100% at 50% 0, var(--c--xmas--cap--edge) 0 96%, transparent 100%),
+    linear-gradient(var(--c--xmas--cap--edge), var(--c--xmas--cap--edge));
+  background-position: 0 0, 17px 0, 0 0, 0 0, 17px 0, 0 0;
+  background-size: 58px 7px, 37px 5px, 100% 2px, 58px 8.5px, 37px 6.5px, 100% 3.5px;
+  background-repeat: repeat-x;
+}
+
+/* The shoutbox is one panel: the snow lies on its heading, not on its parts */
+#minishoutbox div.box {
+  background-image: none;
+}
+
+/* -----------------------------------------------------------------------------
+  A tree beside the logo
+----------------------------------------------------------------------------- */
+
+#logo::after {
+  flex: none;
+  align-self: center;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 52'%3E%3Cpath fill='%237a4a21' d='M17 43h6v8h-6z'/%3E%3Cpath fill='%231f8a4c' d='M20 6 9 21h5L5 33h6L2 45h36L29 33h6L26 21h5z'/%3E%3Cpath fill='%2327a85d' d='M20 6 9 21h5L5 33h6L2 45h18z'/%3E%3Cpath fill='%23ffc93c' d='m20 0 1.8 3.8 4.2.5-3.1 2.9.8 4.1L20 9.3l-3.7 2 .8-4.1L14 4.3l4.2-.5z'/%3E%3Ccircle fill='%23ff3b3b' cx='15' cy='25' r='2.2'/%3E%3Ccircle fill='%23ffc93c' cx='24' cy='30' r='2.2'/%3E%3Ccircle fill='%234aa8ff' cx='13' cy='39' r='2.2'/%3E%3Ccircle fill='%23ff3b3b' cx='27' cy='40' r='2.2'/%3E%3Ccircle fill='%23fff' cx='21' cy='18' r='1.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  width: 40px;
+  height: 52px;
+  margin-left: var(--sp--small);
+  content: '';
+}
+
+@media screen and (max-width: 1100px) {
+  #logo::after {
+    width: 32px;
+    height: 42px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+  Reduced motion: no snow, and the lights stay lit
+----------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    display: none;
+  }
+
+  html::before,
+  html::after {
+    animation: none;
+  }
+}

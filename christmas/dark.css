@@ -1,0 +1,60 @@
+/* -----------------------------------------------------------------------------
+
+  Christmas (dark)
+
+  Evergreen black with red, gold and falling snow.
+
+  Built on the Django theme for ptp by jimpalompa (github.com/jimpalompa/ptp):
+  the type scale, spacing and component looks are the original's. The colors
+  and the decorations are new.
+
+----------------------------------------------------------------------------- */
+
+@import url(../django/django.css);
+@import url(../palette/black.css);
+@import url(festive.css);
+
+:root {
+  /* Color foreground: warm white on green-greys */
+  --c--fg--initial:    #fff;
+  --c--fg--input:      #fbf8ef;
+  --c--fg--primary:    #f6f2e6;
+  --c--fg--secondary:  #b3c0b6;
+  --c--fg--tertiary:   #94a398;
+  --c--fg--quaternary: #77877b;
+  --c--fg--quinary:    #5c6c60;
+
+  /* Color background: black with evergreen in it */
+  --c--bg--initial:    #020604;
+  --c--bg--input:      #14271c;
+  --c--bg--primary:    #040a07;
+  --c--bg--secondary:  #0b1a12;
+  --c--bg--tertiary:   #132a1d;
+  --c--bg--quaternary: #1c3b29;
+  --c--bg--quinary:    #275037;
+
+  /* Color accent foreground: gold */
+  --c--ac--fg--tint:   #f8dc8f;
+  --c--ac--fg:         #f2c14e;
+  --c--ac--fg--shade:  #cfa035;
+
+  /* Color accent background, and the text on it: red.
+     Hover and focus darken, so the white text stays readable. */
+  --c--ac--bg--tint:   #b81c1c;
+  --c--ac--bg:         #cf2323;
+  --c--ac--bg--shade:  #a31717;
+  --c--ac--on:         #fff;
+
+  /* Color second accent: holly green */
+  --c--ac--2:          #4fd08a;
+
+  /* The freeleech label stays gold */
+  --c--tx--free:       var(--c--ac--tx);
+
+  /* Snow, the snow on the panels, and the lights */
+  --c--xmas--snow:     #fff;
+  --c--xmas--cap:      rgba(255, 255, 255, .85);
+  --c--xmas--cap--edge: transparent;
+  --c--xmas--wire:     #2f5a40;
+  --c--xmas--glow:     rgba(255, 220, 150, .55);
+}
