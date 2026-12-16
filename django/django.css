@@ -2441,9 +2441,11 @@ td.body a:hover,
 }
 
 @media screen and (min-width: 861px) {
+  /* One row: the space around each button shrinks as the bar narrows. The
+     labels' own width (about 39em) is in em so it follows the larger text of
+     wide screens. Wrapping stays as the fallback if they still cannot fit. */
   .bbcode_bar {
     container-type: inline-size;
-    flex-wrap: nowrap;
     gap: 0;
   }
 
@@ -2452,7 +2454,7 @@ td.body a:hover,
   }
 
   .bbcode_bar>li>a {
-    padding: 0 clamp(1px, (100cqw - 480px) / 44, 6px);
+    padding: 0 clamp(1px, (100cqw - 40em) / 44, 6px);
   }
 }
 
