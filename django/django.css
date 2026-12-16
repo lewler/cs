@@ -948,7 +948,8 @@ div.notice a {
   font-weight: var(--fw--bold);
 }
 
-/* Each class sets the color; one rule applies it. That rule is specific
+/* Each class sets the color; one rule applies it to any element with a user
+   class (the shoutbox has no usernameSpan beside it). That rule is specific
    enough to hold in table headings (forum post headers) and in post text,
    where plain links have colors of their own. */
 .usernameClass_2  {--c--user: var(--c--user--2);}
@@ -967,17 +968,18 @@ div.notice a {
 .usernameClass_23 {--c--user: var(--c--user--23);}
 .usernameClass_24 {--c--user: var(--c--user--24);}
 
-[class*='usernameClass_'][class*='usernameSpan'] a {
+[class*='usernameClass_'][class] a {
   color: var(--c--user, var(--c--fg--primary));
 }
 
-[class*='usernameClass_'][class*='usernameSpan'] a:hover {
+[class*='usernameClass_'][class] a:hover {
   color: var(--c--ac--tx);
 }
 
 /* The site's "boring usernames" setting: names take the color of the text
    around them */
 body.style_boring_usernames .usernameSpan>a,
+body.style_boring_usernames [class*='usernameClass_'][class]>a,
 body.style_boring_usernames .usernameSpanBold>a {
   color: inherit;
 }

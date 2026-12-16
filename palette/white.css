@@ -92,6 +92,6 @@
 
 /* Beluga's username colors are pale, made for a dark page. Mixed with black
    they keep their hue and read on a light one. */
-body.style_beluga_usernames [class*='usernameClass_'][class*='usernameSpan'] a:not(:hover) {
+body.style_beluga_usernames [class*='usernameClass_'][class] a:not(:hover) {
   color: color-mix(in srgb, var(--c--user, #fff) 45%, #000);
 }
