@@ -263,6 +263,11 @@
   display: none !important;
 }
 
+/* User page: the site has no IRC, so its line count says nothing */
+#comm_irc {
+  display: none;
+}
+
 /* -----------------------------------------------------------------------------
   Defaults
 ----------------------------------------------------------------------------- */
