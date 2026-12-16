@@ -2691,6 +2691,9 @@ div.rule_long {
   table.layout td>input[type='search'],
   td.label+td input:is([type='text'], [type='search'], [type='email'], [type='url'], [type='password']):not([size='1'], [size='2'], [size='3'], [size='4'], [size='5'], [size='6'], [size='7'], [size='8'], [size='9']) {width: 100%;}
   :root {--sz--avatar: 72px;}
+  /* Collection page: the two groups of buttons run together and are centered */
+  #collage .linkbox {text-align: center;}
+  #collage .linkbox>br {display: none;}
   /* Torrent list: on a row with a single torrent, the download and report
      links and the bookmark are one line at the left edge, above the title,
      instead of floated to the right in a cell too narrow for that */
