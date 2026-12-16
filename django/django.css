@@ -1686,6 +1686,15 @@ form[name='invite'] .field_div input[type='text'] {
   gap: var(--sp--tiny);
 }
 
+/* The site spaces these wrappers itself, which sets the button lower than
+   the field: both start from the same line */
+.box_addtorrent .add_form>:is(.field_div, .submit_div) {
+  align-self: start;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
 .box_addtorrent .add_form :is(input[type='text'], textarea) {
   display: block;
   margin: 0;
@@ -1694,7 +1703,9 @@ form[name='invite'] .field_div input[type='text'] {
 }
 
 .box_addtorrent .add_form input[type='submit'] {
+  display: block;
   margin: 0;
+  vertical-align: top;
 }
 
 .box_addtorrent .add_form>span {
