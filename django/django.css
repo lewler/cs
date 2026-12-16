@@ -786,6 +786,18 @@ td.small {
   border-color: var(--c--ac--tx);
 }
 
+/* As a real button (the media info toggle) it is filled like every other
+   button, so its text takes the on-accent color, not the accent itself */
+#content input.spoilerButton,
+#content input.spoilerButton:hover {
+  color: var(--c--ac--on);
+  border-color: transparent;
+}
+
+#content input.spoilerButton:hover {
+  background: var(--c--ac--fill--hover);
+}
+
 .spoilerContainer {
   display: block;
   margin: 4px 0;
