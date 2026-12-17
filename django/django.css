@@ -1678,15 +1678,17 @@ form[name='invite'] .field_div input[type='text'] {
   max-width: 100%;
 }
 
-/* Collection page, add a production: the field and its button share a row
-   with the hint beneath; the batch box has the hint, then the button, below */
+/* Collection page, add a production (or a show, on a collection of shows;
+   that box has its own class, so the form is matched by the page): the field
+   and its button share a row with the hint beneath; the batch box has the
+   hint, then the button, below */
 /* The hidden individual form sits right after the heading while the batch
    form shows: that is not a collapsed panel, so no extra space under it */
-.box.box_addtorrent>.head:has(+.hidden) {
+#collage .box:has(.add_form)>.head:has(+.hidden) {
   padding-bottom: 0;
 }
 
-.box_addtorrent .add_form {
+#collage .add_form {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -1695,42 +1697,42 @@ form[name='invite'] .field_div input[type='text'] {
 
 /* The site spaces these wrappers itself, which sets the button lower than
    the field: both start from the same line */
-.box_addtorrent .add_form>:is(.field_div, .submit_div) {
+#collage .add_form>:is(.field_div, .submit_div) {
   align-self: start;
   margin: 0;
   padding: 0;
   line-height: 0;
 }
 
-.box_addtorrent .add_form :is(input[type='text'], textarea) {
+#collage .add_form :is(input[type='text'], textarea) {
   display: block;
   margin: 0;
   width: 100%;
   min-width: 0;
 }
 
-.box_addtorrent .add_form input[type='submit'] {
+#collage .add_form input[type='submit'] {
   display: block;
   margin: 0;
   vertical-align: top;
 }
 
-.box_addtorrent .add_form>span {
+#collage .add_form>span {
   grid-column: 1 / -1;
   color: var(--c--fg--secondary);
   font-size: var(--fs--tiny);
 }
 
-.box_addtorrent .add_form:has(textarea) {
+#collage .add_form:has(textarea) {
   grid-template-columns: 1fr;
   justify-items: start;
 }
 
-.box_addtorrent .add_form:has(textarea)>.field_div {
+#collage .add_form:has(textarea)>.field_div {
   justify-self: stretch;
 }
 
-.box_addtorrent .add_form:has(textarea)>.submit_div {
+#collage .add_form:has(textarea)>.submit_div {
   order: 1;
 }
 
@@ -2783,8 +2785,8 @@ div.rule_long {
   td.label+td input:is([type='text'], [type='search'], [type='email'], [type='url'], [type='password']):not([size='1'], [size='2'], [size='3'], [size='4'], [size='5'], [size='6'], [size='7'], [size='8'], [size='9']) {width: 100%;}
   :root {--sz--avatar: 72px;}
   /* Collection page: the two groups of buttons run together and are centered */
-  #collage .linkbox {text-align: center;}
-  #collage .linkbox>br {display: none;}
+  #collage .header>.linkbox {text-align: center;}
+  #collage .header>.linkbox>br {display: none;}
   /* Torrent list: on a row with a single torrent, the download and report
      links and the bookmark are one line at the left edge, above the title,
      instead of floated to the right in a cell too narrow for that */
