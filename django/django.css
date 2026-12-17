@@ -1593,10 +1593,10 @@ td.label[valign='top'] {
 }
 
 /* A filter of one choice (Category, then Filter torrents in a row of its
-   own): the label, the choice and the button share one centered row */
+   own): the label, the choice and the button share one row, from the left */
 table.layout:has(select.ft_format):has(>tbody>tr:nth-child(2):last-child>td>input[type='submit']) {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
 }
 
