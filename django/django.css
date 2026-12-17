@@ -2840,6 +2840,10 @@ div.rule_long {
   .mediainfo table td:first-child {width: 40%;}
   /* Staff page: remarks wrap instead of pushing the table past its panel */
   table.staff td.nobr {white-space: normal;}
+  /* Search forms: several choices beside one label (release specifics, order
+     by) wrap onto more lines, a little apart, instead of widening the page */
+  td.label+td:has(>select~select) {white-space: normal;}
+  td.label+td:has(>select~select)>select {margin: 2px 0;}
   .box.pad, .box>.pad, .box>.body, .box>ul, .box>ol {padding: var(--sp--medium);}
   .box>.head {padding: var(--sp--medium) var(--sp--medium) 0;}
   .box>.head:last-child {padding-bottom: var(--sp--medium);}
