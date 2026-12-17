@@ -1592,6 +1592,42 @@ td.label[valign='top'] {
   top: 9px;
 }
 
+/* A filter of one choice (Category, then Filter torrents in a row of its
+   own): the label, the choice and the button share one centered row */
+table.layout:has(select.ft_format):has(>tbody>tr:nth-child(2):last-child>td>input[type='submit']) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+table.layout:has(select.ft_format):has(>tbody>tr:nth-child(2):last-child>td>input[type='submit'])>tbody {
+  display: contents;
+}
+
+table.layout:has(select.ft_format):has(>tbody>tr:nth-child(2):last-child>td>input[type='submit'])>tbody>tr {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* The row with the choice gives way on a narrow screen, never the button */
+table.layout:has(select.ft_format):has(>tbody>tr:nth-child(2):last-child>td>input[type='submit'])>tbody>tr:last-child {
+  flex: none;
+}
+
+table.layout:has(select.ft_format):has(>tbody>tr:nth-child(2):last-child>td>input[type='submit'])>tbody>tr>td {
+  display: block;
+  width: auto;
+  min-width: 0;
+  padding: var(--sp--tiny);
+  white-space: nowrap;
+}
+
+table.layout:has(select.ft_format):has(>tbody>tr:nth-child(2):last-child>td>input[type='submit']) :is(select, input[type='submit']) {
+  margin: 0;
+  white-space: nowrap;
+}
+
 /* Request page, custom vote: the amount and its button stay on one row; the
    amount gives way when the cell is narrow */
 #voting>td:last-child {
