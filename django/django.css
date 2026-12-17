@@ -1592,6 +1592,12 @@ td.label[valign='top'] {
   top: 9px;
 }
 
+/* Settings, password: the label is level with the first of the fields
+   stacked beside it */
+#acc_password_tr>td.label {
+  vertical-align: top;
+}
+
 /* A filter of one choice (Category, then Filter torrents in a row of its
    own): the label, the choice and the button share one row, from the left */
 table.layout:has(select.ft_format):has(>tbody>tr:nth-child(2):last-child>td>input[type='submit']) {
