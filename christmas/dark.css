@@ -51,6 +51,24 @@
   /* The freeleech label stays gold */
   --c--tx--free:       var(--c--ac--tx);
 
+  /* User classes: up the ranks from snow and tinsel through the greens of the
+     tree to candlelight, gold and clementine; berry red for the honorary
+     classes, and the colors of ice and sugar plum for staff */
+  --c--user--3:  #b9c7bd; /* Call Back: tinsel */
+  --c--user--4:  #5fb7a8; /* Understudy: blue spruce */
+  --c--user--5:  #4fd08a; /* Ensemble Role: holly */
+  --c--user--6:  #a8e07a; /* Featured Role: mistletoe */
+  --c--user--7:  #f8dc8f; /* Supporting Role: candlelight */
+  --c--user--8:  #f2c14e; /* Lead Role: gold */
+  --c--user--9:  #ff9d4d; /* Starring Role: clementine */
+  --c--user--20: #ff7b7b; /* Guest of Honor: berry */
+  --c--user--21: #ff7b7b; /* VIP */
+  --c--user--23: #ff7b7b; /* Torrent Celebrity */
+  --c--user--24: #ff7b7b; /* Legend */
+  --c--user--11: #8fd3ff; /* Moderator: ice */
+  --c--user--22: #a9b8ff; /* Administrator: frost */
+  --c--user--15: #d0a8ff; /* SysOp: sugar plum */
+
   /* Snow, the snow on the panels, and the lights */
   --c--xmas--snow:     #fff;
   --c--xmas--cap:      rgba(255, 255, 255, .85);
