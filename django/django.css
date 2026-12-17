@@ -378,6 +378,19 @@ pre {
 
 code {
   padding: 2px 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Code of more than one line is a block of its own, like pre, instead of a
+   highlight behind each line; a long line scrolls within it */
+code:has(br) {
+  display: block;
+  margin: var(--sp--tiny) 0;
+  padding: var(--sp--medium);
+  line-height: 1.6;
+  overflow-x: auto;
+  tab-size: 2;
 }
 
 ol, ul {
