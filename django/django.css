@@ -1584,6 +1584,32 @@ td.label:has(+td textarea) {
   top: 5px;
 }
 
+/* The same where the site asks for a label at the top (Fill request, beside
+   a field with a hint and a button under it): level with the field's text */
+td.label[valign='top'] {
+  vertical-align: top;
+  position: relative;
+  top: 9px;
+}
+
+/* Request page, custom vote: the amount and its button stay on one row; the
+   amount gives way when the cell is narrow */
+#voting>td:last-child {
+  display: flex;
+  align-items: center;
+  gap: var(--sp--tiny);
+}
+
+#voting input[type='text'] {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+#voting input[type='button'] {
+  flex: none;
+  white-space: nowrap;
+}
+
 /* Beside a label: long unbroken text (an address in a hint) wraps, and a
    field is never wider than its cell, so neither widens the page */
 td.label+td {
