@@ -1388,6 +1388,65 @@ h3 small {
   margin-top: var(--sp--medium);
 }
 
+/* Edit forms laid out with headings (edit a production): the same spacing as
+   the compose forms */
+.box.pad>form>div>h3 {
+  font-size: var(--fs--medium);
+  margin: var(--sp--medium) 0 var(--sp--tiny);
+}
+
+.box.pad>form>div>h3:first-of-type {
+  margin-top: 0;
+}
+
+.box.pad>form>div>h3~br {
+  display: none;
+}
+
+.box.pad>form>div>img.thumbnail+input[type='checkbox'] {
+  margin-left: var(--sp--small);
+}
+
+/* Their last field shares a row with the button that follows it */
+.box.pad>form>div>input[type='text']:has(+br+div>input[type='submit']:only-child) {
+  width: calc(100% - 7rem - var(--sp--puny) - .5em);
+  max-width: none;
+  vertical-align: middle;
+}
+
+.box.pad>form>div>input[type='text']+br+div:has(>input[type='submit']:only-child) {
+  display: inline-block;
+  width: 7rem;
+  margin-left: var(--sp--puny);
+  vertical-align: middle;
+}
+
+.box.pad>form>div>input[type='text']+br+div>input[type='submit']:only-child {
+  width: 100%;
+}
+
+/* A single labelled field with a button under it (rename a production):
+   the button moves up beside the field */
+.box.pad>form>div:has(>table.layout:nth-last-child(2)+div>input[type='submit']:only-child):not(:has(>table.layout tr+tr)) {
+  display: flex;
+  align-items: center;
+  gap: var(--sp--tiny);
+}
+
+.box.pad>form>div>table.layout:nth-last-child(2):not(:has(tr+tr)):has(+div>input[type='submit']:only-child) {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+.box.pad>form>div>table.layout:nth-last-child(2):not(:has(tr+tr)):has(+div>input[type='submit']:only-child) td.label+td>input[type='text'] {
+  width: 100%;
+}
+
+.box.pad>form>div>table.layout:nth-last-child(2):not(:has(tr+tr))+div:has(>input[type='submit']:only-child) {
+  flex: none;
+}
+
 /* Panel */
 .box,
 .torrent_table,
@@ -2916,6 +2975,13 @@ div.rule_long {
   table.layout:has(td.label) td[colspan='2']:has(>input[type='submit']),
   table.layout:has(td.label)~table.layout td[colspan='2']:has(>input[type='submit']) {padding-left: var(--sp--small);}
   table.layout:has(td.label)+.cat_list {padding-left: 0;}
+  /* A single labelled field with its button beside it: the label goes above
+     the field, which leaves the field the width, and the button sits level
+     with the field */
+  .box.pad>form>div:has(>table.layout:nth-last-child(2)+div>input[type='submit']:only-child):not(:has(>table.layout tr+tr)) {align-items: flex-end;}
+  .box.pad>form>div>table.layout:nth-last-child(2):not(:has(tr+tr)):has(+div>input[type='submit']:only-child) tr {display: flex; flex-direction: column;}
+  .box.pad>form>div>table.layout:nth-last-child(2):not(:has(tr+tr)):has(+div>input[type='submit']:only-child) td {padding: 0;}
+  .box.pad>form>div>table.layout:nth-last-child(2):not(:has(tr+tr)):has(+div>input[type='submit']:only-child) td.label {text-align: left; width: auto; padding-bottom: var(--sp--puny);}
   /* A field beside a label fills its cell instead of running past the panel.
      Short ones (a size of one digit) keep their width. */
   table.layout td>input[type='search'],
