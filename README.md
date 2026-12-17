@@ -18,6 +18,19 @@ the system setting.
 
 The published addresses are listed on this repository's GitHub Pages site.
 
+## Speciality variants
+
+Schemes made for an occasion. They add decoration on top of the colors (a
+display font, animation, ornaments), so they can be over the top and are not
+meant for everyday use.
+
+| Scheme | Auto | Dark | Light |
+|---|---|---|---|
+| Christmas: evergreen black or snow white, with red, gold and falling snow | `christmas/auto.css` | `christmas/dark.css` | `christmas/light.css` |
+
+The decorations are in `christmas/festive.css`, which the dark and light files
+import.
+
 ## Credit
 
 The design is the work of **jimpalompa**. This is an adaptation of the Django,
@@ -32,6 +45,7 @@ different markup, and the colors of the two schemes are new.
 
 - [Inter](https://rsms.me/inter/) by Rasmus Andersson, SIL Open Font License 1.1
 - [Material Icons](https://github.com/google/material-design-icons) by Google, Apache License 2.0
+- [Mountains of Christmas](https://fonts.google.com/specimen/Mountains+of+Christmas) by Tart Workshop, Apache License 2.0 (Christmas scheme only)
 
 ## Logo
 

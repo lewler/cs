@@ -36,6 +36,14 @@
       --button-hover: linear-gradient(90deg, #ff66b0, #ffa366);
     }
 
+    /* The Christmas panel: gold on red */
+    .christmas {
+      --accent: #f2c14e;
+      --button: #cf2323;
+      --button-hover: #b81c1c;
+      --button-text: #fff;
+    }
+
     @media (prefers-color-scheme: light) {
       :root {
         color-scheme: light;
@@ -55,6 +63,12 @@
         --accent: #a00f5a;
         --button: linear-gradient(90deg, #c2136e, #c2410c);
         --button-hover: linear-gradient(90deg, #ad1062, #ad3a0b);
+      }
+
+      .christmas {
+        --accent: #17703f;
+        --button: #c21f1f;
+        --button-hover: #ab1919;
       }
     }
 
@@ -121,7 +135,7 @@
       margin-bottom: 18px;
     }
 
-    .theme strong {
+    .theme strong, p strong {
       color: var(--strong);
     }
 
@@ -214,12 +228,33 @@
       </div>
     </section>
 
+    <section class="christmas">
+      <h2>Speciality variants</h2>
+      <p>Schemes made for an occasion. They add decoration on top of the colors, so they can be over the top and are not meant for everyday use.</p>
+      <p><strong>Christmas</strong> &ndash; evergreen black or snow white, with red, gold, a festive font and falling snow.</p>
+
+      <div class="theme">
+        <strong>Auto</strong> &ndash; follows your system: dark or light
+        <div class="url"><code data-path="christmas/auto.css">christmas/auto.css</code><button type="button">Copy</button></div>
+      </div>
+
+      <div class="theme">
+        <strong>Dark</strong> &ndash; evergreen black
+        <div class="url"><code data-path="christmas/dark.css">christmas/dark.css</code><button type="button">Copy</button></div>
+      </div>
+
+      <div class="theme">
+        <strong>Light</strong> &ndash; snow white
+        <div class="url"><code data-path="christmas/light.css">christmas/light.css</code><button type="button">Copy</button></div>
+      </div>
+    </section>
+
     <section>
       <h2>Credit</h2>
       <p>The design is the work of <strong>jimpalompa</strong>: this is an adaptation of the Django, Broomhilda and Wotan themes, written for another site. The type scale, spacing and component looks are the original's; the selectors were rewritten to fit different markup, and the colors are new.</p>
       <p>Original themes: <a href="https://jimpalompa.github.io/ptp/">jimpalompa.github.io/ptp</a><br>
       Original source: <a href="https://github.com/jimpalompa/ptp">github.com/jimpalompa/ptp</a></p>
-      <p>Fonts: <a href="https://rsms.me/inter/">Inter</a> by Rasmus Andersson (SIL Open Font License 1.1) and <a href="https://github.com/google/material-design-icons">Material Icons</a> by Google (Apache License 2.0).</p>
+      <p>Fonts: <a href="https://rsms.me/inter/">Inter</a> by Rasmus Andersson (SIL Open Font License 1.1), <a href="https://github.com/google/material-design-icons">Material Icons</a> by Google (Apache License 2.0) and, in the Christmas scheme, <a href="https://fonts.google.com/specimen/Mountains+of+Christmas">Mountains of Christmas</a> by Tart Workshop (Apache License 2.0).</p>
     </section>
   </main>
 
