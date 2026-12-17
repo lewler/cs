@@ -1598,6 +1598,18 @@ td.label[valign='top'] {
   vertical-align: top;
 }
 
+/* Settings, paranoia presets: the buttons keep a gap between them, also
+   when a narrow screen puts one under the other */
+#para_presets_tr>td:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp--tiny);
+}
+
+#para_presets_tr input[type='button'] {
+  margin: 0;
+}
+
 /* A filter of one choice (Category, then Filter torrents in a row of its
    own): the label, the choice and the button share one row, from the left */
 table.layout:has(select.ft_format):has(>tbody>tr:nth-child(2):last-child>td>input[type='submit']) {
