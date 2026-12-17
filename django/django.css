@@ -1363,6 +1363,31 @@ h3 small {
   text-transform: none;
 }
 
+/* Compose forms (new message, staff message): labels sit clear of the field
+   above and close to their own, the subject is as wide as the body, and the
+   buttons stand off the body */
+#quickpost>h3 {
+  font-size: var(--fs--medium);
+  margin: var(--sp--medium) 0 var(--sp--tiny);
+}
+
+#quickpost>h3:first-child {
+  margin-top: 0;
+}
+
+#quickpost>input[type='text'] {
+  width: 100%;
+}
+
+#quickpost>br {
+  display: none;
+}
+
+#quickpost~#preview:not(.hidden),
+#quickpost~#buttons {
+  margin-top: var(--sp--medium);
+}
+
 /* Panel */
 .box,
 .torrent_table,
