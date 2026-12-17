@@ -17,9 +17,6 @@
   font-weight: 400;
   font-display: swap;
   src: url(../assets/fonts/mountains-of-christmas-400.woff2) format('woff2');
-  /* Everything but the digits: the face draws a zero like a small o, so
-     numbers fall through to the body font */
-  unicode-range: U+0000-002F, U+003A-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122;
 }
 
 @font-face {
@@ -28,9 +25,6 @@
   font-weight: 700;
   font-display: swap;
   src: url(../assets/fonts/mountains-of-christmas-700.woff2) format('woff2');
-  /* Everything but the digits: the face draws a zero like a small o, so
-     numbers fall through to the body font */
-  unicode-range: U+0000-002F, U+003A-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122;
 }
 
 :root {
