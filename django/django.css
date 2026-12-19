@@ -3002,6 +3002,26 @@ div.rule_long {
 }
 
 @media screen and (max-width: 860px) {
+  /* Inbox and sent box: the three buttons over the list share one row in
+     equal parts. Compact, with a label going onto two lines where the
+     screen is too narrow for it */
+  #inbox .manage_form:has(>input[type='submit'][name='read']) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--sp--puny);
+  }
+  #inbox .manage_form:has(>input[type='submit'][name='read'])>:not(input[type='submit']) {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+  #inbox .manage_form>input[type='submit']:is([name='read'], [name='unread'], [name='delete']) {
+    flex: 1 1 30%;
+    line-height: 1.2;
+    min-width: 0;
+    margin: 0 0 var(--sp--small);
+    padding: 6px 4px;
+    overflow-wrap: normal;
+  }
   /* The last panel's own margin is space enough above the footer */
   #footer {padding: 0 var(--sp--medium) var(--sp--x-large);}
   .main_column, .sidebar {float: none; width: 100%; padding-left: 0;}
@@ -3107,8 +3127,17 @@ div.rule_long {
 /* Phones: main menu items are as wide as their labels, not a quarter of the
    row each, so the menu fits on two rows instead of three */
 @media screen and (max-width: 440px) {
+  /* Inbox buttons: the longest word ("MESSAGE(S)") still fits its third of
+     the narrowest phones */
+  #inbox .manage_form>input[type='submit']:is([name='read'], [name='unread'], [name='delete']) {font-size: .6875rem; padding: 6px 2px;}
   #menu>ul>li {flex: 1 0 auto;}
   #menu>ul>li>a {font-size: var(--fs--tiny); padding: 0 var(--sp--tiny);}
+}
+
+/* Inbox buttons: "MARK AS READ" only just fits one line here, so wider side
+   padding sends it onto two, like the other two */
+@media screen and (max-width: 370px) {
+  #inbox .manage_form>input[type='submit'][name='read'] {padding: 6px 10px;}
 }
 
 /* Torrent pages: a narrower sidebar, so the artwork takes less room */
