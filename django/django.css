@@ -1841,6 +1841,58 @@ table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbod
   padding: var(--sp--tiny);
 }
 
+/* A row of labelled checkboxes with a button under it (manage a
+   conversation): each box sits in front of its label, and the options and
+   the button are centered */
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea)) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td {
+  display: block;
+  width: auto;
+  padding: var(--sp--puny) 0;
+}
+
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td.label {
+  text-align: left;
+  padding-right: 0;
+  padding-left: var(--sp--tiny);
+}
+
+/* Space between one option and the next, none after the last */
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td:not(.label, :nth-child(2)) {
+  margin-left: var(--sp--x-large);
+}
+
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td>input[type='checkbox'] {
+  display: block;
+  margin: 0;
+}
+
+/* The box comes after its label in the markup: each pair is turned around */
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td:nth-child(1) {order: 2;}
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td:nth-child(2) {order: 1;}
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td:nth-child(3) {order: 4;}
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td:nth-child(4) {order: 3;}
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td:nth-child(5) {order: 6;}
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td:nth-child(6) {order: 5;}
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td:nth-child(7) {order: 8;}
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td:nth-child(8) {order: 7;}
+
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))~tr>td[colspan]:has(>input[type='submit']) {
+  text-align: center;
+  padding: var(--sp--small) 0 0;
+}
+
+/* The base stylesheet pushes this button off center with a margin */
+#inbox .manage_form td[colspan]>input[type='submit'] {
+  margin: 0;
+}
+
 /* Invite form: a panel of its own, each field a row with its label beside it */
 form.send_form[name='invite'] {
   background: var(--c--bg--secondary);
@@ -2950,6 +3002,8 @@ div.rule_long {
 }
 
 @media screen and (max-width: 860px) {
+  /* The last panel's own margin is space enough above the footer */
+  #footer {padding: 0 var(--sp--medium) var(--sp--x-large);}
   .main_column, .sidebar {float: none; width: 100%; padding-left: 0;}
   /* A loose line at the end of the sidebar (the home page's Mastodon link)
      keeps clear of the main column that now follows it */
@@ -3002,8 +3056,6 @@ div.rule_long {
   .box>.head:has(+.hidden) {padding-bottom: var(--sp--medium);}
   .box_image img, #covers img {max-width: 320px; margin: 0 auto;}
   .cat_list tr {display: flex; flex-wrap: wrap;}
-  /* The last panel's own margin is space enough above the footer */
-  #footer {padding: 0 var(--sp--medium) var(--sp--x-large);}
   .cat_list td {flex: 0 0 50%;}
   td.label {white-space: normal;}
   form.send_form[name='invite'] {padding: var(--sp--medium);}
@@ -3012,6 +3064,12 @@ div.rule_long {
   table.layout:has(td.label) td[colspan='2']:has(>input[type='submit']),
   table.layout:has(td.label)~table.layout td[colspan='2']:has(>input[type='submit']) {padding-left: var(--sp--small);}
   table.layout:has(td.label)+.cat_list {padding-left: 0;}
+  /* A row of labelled checkboxes: one option to a line from the left, so a
+     label never parts from its box */
+  table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea)) {display: grid; grid-template-columns: auto 1fr; grid-auto-flow: row dense;}
+  table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td.label {grid-column: 2; padding-right: 0;}
+  table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))>td:not(.label) {grid-column: 1; margin-left: 0;}
+  table.layout:has(>tbody>tr:first-child>td.label+td>input[type='checkbox']:only-child)>tbody>tr:first-child:not(:has(input:not([type='checkbox']), select, textarea))~tr>td[colspan]:has(>input[type='submit']) {text-align: left;}
   /* One labelled field with its button beside it: the label goes above them */
   table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbody>tr:nth-child(2):last-child>td[colspan='2']>input[type='submit']) {flex-wrap: wrap;}
   table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbody>tr:nth-child(2):last-child>td[colspan='2']>input[type='submit'])>tbody>tr>td.label {flex: 0 0 100%; text-align: left; padding-bottom: 0;}
