@@ -1806,6 +1806,41 @@ table.layout:has(td.label)~table.layout td[colspan='2']:has(>input[type='submit'
   padding-left: calc(20% + var(--sp--small));
 }
 
+/* One labelled field, then the button in a row of its own (upload, first
+   step): the button moves up beside the field. The label keeps its fifth of
+   the width, so it still lines up with the labels of other forms */
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbody>tr:nth-child(2):last-child>td[colspan='2']>input[type='submit']) {
+  display: flex;
+  align-items: center;
+}
+
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbody>tr:nth-child(2):last-child>td[colspan='2']>input[type='submit'])>tbody,
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbody>tr:nth-child(2):last-child>td[colspan='2']>input[type='submit'])>tbody>tr {
+  display: contents;
+}
+
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbody>tr:nth-child(2):last-child>td[colspan='2']>input[type='submit'])>tbody>tr>td {
+  display: block;
+  min-width: 0;
+}
+
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbody>tr:nth-child(2):last-child>td[colspan='2']>input[type='submit'])>tbody>tr>td.label {
+  flex: 0 0 20%;
+}
+
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbody>tr:nth-child(2):last-child>td[colspan='2']>input[type='submit'])>tbody>tr>td.label+td {
+  flex: 1 1 0;
+}
+
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbody>tr:nth-child(2):last-child>td[colspan='2']>input[type='submit'])>tbody>tr>td.label+td>input[type='text'] {
+  width: 100%;
+}
+
+table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbody>tr:nth-child(2):last-child>td[colspan='2']>input[type='submit'])>tbody>tr>td[colspan='2'] {
+  flex: none;
+  padding: var(--sp--tiny);
+}
+
 /* Invite form: a panel of its own, each field a row with its label beside it */
 form.send_form[name='invite'] {
   background: var(--c--bg--secondary);
@@ -2975,6 +3010,9 @@ div.rule_long {
   table.layout:has(td.label) td[colspan='2']:has(>input[type='submit']),
   table.layout:has(td.label)~table.layout td[colspan='2']:has(>input[type='submit']) {padding-left: var(--sp--small);}
   table.layout:has(td.label)+.cat_list {padding-left: 0;}
+  /* One labelled field with its button beside it: the label goes above them */
+  table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbody>tr:nth-child(2):last-child>td[colspan='2']>input[type='submit']) {flex-wrap: wrap;}
+  table.layout:has(>tbody>tr:first-child>td.label+td>input[type='text']):has(>tbody>tr:nth-child(2):last-child>td[colspan='2']>input[type='submit'])>tbody>tr>td.label {flex: 0 0 100%; text-align: left; padding-bottom: 0;}
   /* A single labelled field with its button beside it: the label goes above
      the field, which leaves the field the width, and the button sits level
      with the field */
