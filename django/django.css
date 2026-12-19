@@ -3002,6 +3002,8 @@ div.rule_long {
   .box>.head:has(+.hidden) {padding-bottom: var(--sp--medium);}
   .box_image img, #covers img {max-width: 320px; margin: 0 auto;}
   .cat_list tr {display: flex; flex-wrap: wrap;}
+  /* The last panel's own margin is space enough above the footer */
+  #footer {padding: 0 var(--sp--medium) var(--sp--x-large);}
   .cat_list td {flex: 0 0 50%;}
   td.label {white-space: normal;}
   form.send_form[name='invite'] {padding: var(--sp--medium);}
