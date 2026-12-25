@@ -1797,6 +1797,36 @@ div.submit {
   padding-top: var(--sp--medium);
 }
 
+/* Search forms: the buttons are centered with equal gaps, and the result
+   count sits at the left, level with them. The loose spaces in the markup
+   take no room (font-size 0), so they cannot push one gap wider */
+div.ft_submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+  position: relative;
+}
+
+div.ft_submit>.float_left {
+  display: flex;
+  align-items: center;
+  float: none;
+  font-size: var(--fs--small);
+  position: absolute;
+  top: var(--sp--medium);
+  bottom: 0;
+  left: 0;
+}
+
+div.ft_submit>:is(input[type='submit'], input[type='button']) {
+  margin: 0;
+}
+
+div.ft_submit>input~:is(input[type='submit'], input[type='button']) {
+  margin-left: var(--sp--tiny);
+}
+
 /* A submit button on a row of its own lines up with the fields above it:
    past the label column (20%) and the cell padding */
 table.layout:has(td.label) td[colspan='2']:has(>input[type='submit']),
@@ -3004,11 +3034,9 @@ div.rule_long {
 @media screen and (max-width: 860px) {
   /* Search forms: the result count gets a line of its own, and the buttons
      under it share one row in equal parts, a label going onto two lines
-     where the screen is too narrow for it. The loose spaces in the markup
-     take no room (font-size 0), and the buttons space themselves, so the
-     gaps between them are equal */
-  div.ft_submit {display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--sp--tiny) 0; font-size: 0;}
-  div.ft_submit>.float_left {flex: 0 0 100%; float: none; font-size: var(--fs--small); text-align: left;}
+     where the screen is too narrow for it */
+  div.ft_submit {flex-wrap: wrap; align-items: stretch; justify-content: flex-start; gap: var(--sp--tiny) 0;}
+  div.ft_submit>.float_left {flex: 0 0 100%; text-align: left; position: static;}
   div.ft_submit>:is(input[type='submit'], input[type='button']) {flex: 1 1 30%; line-height: 1.2; min-width: 0; margin: 0; padding: 6px 4px; overflow-wrap: normal;}
   div.ft_submit>input~:is(input[type='submit'], input[type='button']) {margin-left: var(--sp--puny);}
   /* Inbox and sent box: the three buttons over the list share one row in
