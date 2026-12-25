@@ -1797,26 +1797,23 @@ div.submit {
   padding-top: var(--sp--medium);
 }
 
-/* Search forms: the buttons are centered with equal gaps, and the result
-   count sits at the left, level with them. The loose spaces in the markup
-   take no room (font-size 0), so they cannot push one gap wider */
+/* Search forms: the result count has a line of its own, with the buttons
+   under it, both centered. The loose spaces in the markup take no room
+   (font-size 0), so they cannot push one gap between buttons wider */
 div.ft_submit {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  gap: var(--sp--tiny) 0;
   font-size: 0;
-  position: relative;
 }
 
 div.ft_submit>.float_left {
-  display: flex;
-  align-items: center;
+  flex: 0 0 100%;
   float: none;
   font-size: var(--fs--small);
-  position: absolute;
-  top: var(--sp--medium);
-  bottom: 0;
-  left: 0;
+  text-align: center;
 }
 
 div.ft_submit>:is(input[type='submit'], input[type='button']) {
@@ -3035,8 +3032,8 @@ div.rule_long {
   /* Search forms: the result count gets a line of its own, and the buttons
      under it share one row in equal parts, a label going onto two lines
      where the screen is too narrow for it */
-  div.ft_submit {flex-wrap: wrap; align-items: stretch; justify-content: flex-start; gap: var(--sp--tiny) 0;}
-  div.ft_submit>.float_left {flex: 0 0 100%; text-align: left; position: static;}
+  div.ft_submit {align-items: stretch; justify-content: flex-start;}
+  div.ft_submit>.float_left {text-align: left;}
   div.ft_submit>:is(input[type='submit'], input[type='button']) {flex: 1 1 30%; line-height: 1.2; min-width: 0; margin: 0; padding: 6px 4px; overflow-wrap: normal;}
   div.ft_submit>input~:is(input[type='submit'], input[type='button']) {margin-left: var(--sp--puny);}
   /* Inbox and sent box: the three buttons over the list share one row in
