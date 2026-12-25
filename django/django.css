@@ -3002,6 +3002,15 @@ div.rule_long {
 }
 
 @media screen and (max-width: 860px) {
+  /* Search forms: the result count gets a line of its own, and the buttons
+     under it share one row in equal parts, a label going onto two lines
+     where the screen is too narrow for it. The loose spaces in the markup
+     take no room (font-size 0), and the buttons space themselves, so the
+     gaps between them are equal */
+  div.ft_submit {display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--sp--tiny) 0; font-size: 0;}
+  div.ft_submit>.float_left {flex: 0 0 100%; float: none; font-size: var(--fs--small); text-align: left;}
+  div.ft_submit>:is(input[type='submit'], input[type='button']) {flex: 1 1 30%; line-height: 1.2; min-width: 0; margin: 0; padding: 6px 4px; overflow-wrap: normal;}
+  div.ft_submit>input~:is(input[type='submit'], input[type='button']) {margin-left: var(--sp--puny);}
   /* Inbox and sent box: the three buttons over the list share one row in
      equal parts. Compact, with a label going onto two lines where the
      screen is too narrow for it */
